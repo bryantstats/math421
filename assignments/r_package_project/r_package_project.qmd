@@ -14,9 +14,7 @@ execute:
 
 ***Goal***: Build a small R package with 1 function and a data set, put it on GitHub, and install it on another computer.
 
-***Submit on Canvas*** (30 points): your repository link, your release link, and two install test lines.
-
-***Model***: [starterpkg](https://github.com/bryantstats/math421/tree/main/assignments/r_package_project/starterpkg) is a complete mini package.
+***Submit on Canvas*** (30 points): your repository link and two install test lines.
 
 ***AI***: You may use AI to help write your function. You may **not** use AI to build the package: go through Steps 1–4 yourself.
 
