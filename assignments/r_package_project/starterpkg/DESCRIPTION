@@ -1,0 +1,16 @@
+Package: starterpkg
+Type: Package
+Title: Starter Package for MATH 421 Package Project
+Version: 0.0.0.9000
+Authors@R: person("First", "Last", email = "you@bryant.edu",
+    role = c("aut", "cre"))
+Description: A small starter package for the MATH 421 R package project.
+    It contains one example function with documentation and tests that
+    students replace with their own work.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+Suggests:
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3

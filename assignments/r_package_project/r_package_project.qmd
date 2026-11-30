@@ -1,0 +1,236 @@
+---
+title: "Project: Build and Release an R Package"
+subtitle: "MATH 421 · Optional (extra credit)"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    toc-location: left-body
+    toc-title: "Contents"
+editor: visual
+execute:
+  eval: false
+---
+
+***Goal***: Build a small R package with 1 function and the Titanic data set, put it on GitHub, and install it on another computer.
+
+***Submit on Canvas*** (30 points): your repository link, your release link, and two install test lines.
+
+***Model***: [starterpkg](https://github.com/bryantstats/math421/tree/main/assignments/r_package_project/starterpkg) is a complete mini package.
+
+***AI***: Allowed, but you must be able to explain every line.
+
+***Tips***: Run every code block below **in the RStudio Console**, unless it says *"in the file …"*. Replace `mypkg` with your package name and `yourname` with your GitHub username.
+
+------------------------------------------------------------------------
+
+# Step 1: Set up
+
+**Windows:** install the [Rtools](https://cran.r-project.org/bin/windows/Rtools/) that matches your R version (R 4.5 → Rtools45).
+
+**Mac:** run this in the **Terminal** app (not in RStudio):
+
+``` bash
+xcode-select --install
+```
+
+Restart RStudio, then run in the Console:
+
+```{r}
+install.packages(c("devtools", "usethis", "roxygen2", "pak"))
+devtools::has_devel()
+```
+
+✅ **Done when:** you see `Your system is ready to build packages!` (If not on Windows, your Rtools does not match your R version.)
+
+# Step 2: Create the package
+
+Pick a short lowercase name (letters and numbers only):
+
+```{r}
+usethis::create_package("~/mypkg")
+```
+
+A new RStudio window opens. Work **only in that window** from now on. Run (answer *Yes* to any question):
+
+```{r}
+usethis::use_mit_license()   # add an MIT license
+usethis::use_readme_rmd()    # create README.Rmd, the front page on GitHub
+usethis::use_git()           # turn the folder into a Git repository
+```
+
+What each line does:
+
+| Code | What it does |
+|------------------------------------|------------------------------------|
+| `use_mit_license()` | Creates `LICENSE` and `LICENSE.md` and sets `License: MIT + file LICENSE` in `DESCRIPTION`. A license tells other people they are allowed to use and share your code. Without it, `check()` gives a warning. |
+| `use_readme_rmd()` | Creates `README.Rmd`. Write your package description and examples there, then run `devtools::build_readme()` to make `README.md`, which GitHub shows as your repository's front page. |
+| `use_git()` | Turns the folder into a Git repository so GitHub Desktop can publish it. Answer *Yes* to commit, and *Yes* to restart RStudio. |
+
+Then:
+
+1.  Open `DESCRIPTION` and fill in `Title`, your name and email, and a one-sentence `Description`.
+2.  In **GitHub Desktop**: **File → Add local repository**, pick the `mypkg` folder, then **Publish repository** with *Keep this code private* **unticked**.
+
+Commit and push in GitHub Desktop after every step.
+
+✅ **Done when:** your GitHub repository shows `DESCRIPTION` at the top level.
+
+# Step 3: Add a function and the Titanic data
+
+**Function.** Write **one function of your own** that works on a data frame such as `titanic`. Below is an example to follow. Create its file:
+
+```{r}
+usethis::use_r("count_missing")
+```
+
+Then **in the file** `R/count_missing.R` write:
+
+```{r}
+#' Count missing values in each column
+#'
+#' @param data A data frame.
+#' @return A named numeric vector: the number of `NA` values in each column.
+#' @export
+#' @examples
+#' count_missing(titanic)
+count_missing <- function(data) {
+  if (!is.data.frame(data)) {
+    stop("`data` must be a data frame.", call. = FALSE)
+  }
+  colSums(is.na(data))
+}
+```
+
+Try it after each change:
+
+```{r}
+devtools::document()   # builds help pages and exports your function
+```
+
+`devtools::document()` reads the `#'` lines above each function and does two things:
+
+- **Help pages:** it turns `@param`, `@return` and `@examples` into `man/count_missing.Rd`, which is what `?count_missing` shows.
+- **Exports:** it writes `@export` into the `NAMESPACE` file. Without this, people who install your package cannot use the function.
+
+Run it again every time you change the `#'` lines.
+
+::: callout-important
+## Using other packages: no `library()` in a package
+
+In a script you write `library(dplyr)`. **In a package, never.** Instead:
+
+1.  Run this once **in the Console** (never inside a function). It adds dplyr to `DESCRIPTION`, so it is installed together with your package:
+
+```{r}
+usethis::use_package("dplyr")
+```
+
+2.  In your function, write `package::function()`:
+
+```{r}
+adults_only <- function(data) {
+  dplyr::filter(data, Age >= 18)
+}
+```
+
+Base R functions such as `mean()` need nothing. For `median()` or `head()`, write `stats::median()` and `utils::head()`.
+:::
+
+**Data set.** Read the Titanic data and save it into the package:
+
+```{r}
+titanic <- read.csv("https://raw.githubusercontent.com/bryantstats/math421/main/data/titanic.csv")
+usethis::use_data(titanic)   # saves data/titanic.rda
+```
+
+Then create the documentation file:
+
+```{r}
+usethis::use_r("data")
+```
+
+**In the file** `R/data.R`, write:
+
+```{r}
+#' Titanic passengers
+#'
+#' Information on 891 passengers of the Titanic, which sank on its first
+#' voyage in April 1912, and whether each passenger survived.
+#'
+#' @format A data frame with 891 rows and 12 columns:
+#' \describe{
+#'   \item{PassengerId}{Passenger ID number, 1 to 891.}
+#'   \item{Survived}{Whether the passenger survived: 0 = no, 1 = yes.}
+#'   \item{Pclass}{Ticket class: 1 = first, 2 = second, 3 = third.}
+#'   \item{Name}{Passenger name, with title (for example "Mr." or "Miss.").}
+#'   \item{Sex}{"male" or "female".}
+#'   \item{Age}{Age in years. Below 1 for babies; `NA` for 177 passengers.}
+#'   \item{SibSp}{Number of siblings and spouses also on board.}
+#'   \item{Parch}{Number of parents and children also on board.}
+#'   \item{Ticket}{Ticket number.}
+#'   \item{Fare}{Ticket price, in British pounds.}
+#'   \item{Cabin}{Cabin number. Empty ("") for 687 passengers.}
+#'   \item{Embarked}{Port where the passenger boarded: C = Cherbourg,
+#'     Q = Queenstown, S = Southampton. Empty ("") for 2 passengers.}
+#' }
+#' @source Kaggle, "Titanic - Machine Learning from Disaster" (training set),
+#'   <https://www.kaggle.com/c/titanic/data>
+"titanic"
+```
+
+✅ **Done when:** your function and `titanic` have help pages, and your function's `@examples` uses `titanic`.
+
+# Step 4: Release and install
+
+1.  **README:** in `README.Rmd`, describe the package, show an example, and add:
+
+    ```` markdown
+    ## Installation
+
+    ```r
+    install.packages("pak")
+    pak::pak("yourname/mypkg")
+    ```
+    ````
+
+2.  **Version:** in `DESCRIPTION` set `Version: 0.1.0`.
+
+3.  **Check:**
+
+    ```{r}
+    devtools::document()
+    devtools::build_readme()
+    devtools::check()
+    ```
+
+    Fix anything it reports until you get `0 errors | 0 warnings`. Read the message above each problem; most fixes are a missing `@param` or a missing `use_package()`.
+
+4.  **Release:** commit and push. On GitHub: **Releases → Draft a new release**, tag `v0.1.0`, **Publish release**.
+
+5.  **Install** on your computer (after **Session → Restart R**) **and** on a classmate's:
+
+    ```{r}
+    install.packages("pak")
+    pak::pak("yourname/mypkg")
+    library(mypkg)
+    example("count_missing", package = "mypkg")
+    ```
+
+    Write one line per test, for example: *Classmate, macOS 15, R 4.5.1, worked.*
+
+✅ **Done when:** `check()` is clean, the release exists, and the package installs on both computers.
+
+------------------------------------------------------------------------
+
+# Grading (30 points)
+
+| Component                             | Points |
+|:--------------------------------------|:------:|
+| 1 working function with an input check |   8    |
+| Titanic data set                       |   5    |
+| Help pages for function and data      |   6    |
+| `check()`: 0 errors, 0 warnings       |   5    |
+| README, release and two install tests |   6    |
+
+**Read more:** *R Packages* (2nd ed.), free at <https://r-pkgs.org>.
