@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.9.38">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,13 +12,10 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -71,10 +68,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="r_package_project_files/libs/quarto-html/tippy.umd.min.js"></script>
 <script src="r_package_project_files/libs/quarto-html/anchor.min.js"></script>
 <link href="r_package_project_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="r_package_project_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="r_package_project_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="r_package_project_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="r_package_project_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="r_package_project_files/libs/bootstrap/bootstrap-917079515d91bccb85b543faf8aa8bb6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="r_package_project_files/libs/bootstrap/bootstrap-efbb37e9afcc02144ebbc7afd12a776f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 
 
 </head>
@@ -129,8 +126,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#grading-30-points" id="toc-grading-30-points">Grading (30 points)</a></li>
   </ul>
 </nav>
-<p><strong><em>Goal</em></strong>: Build a small R package with 1 function and a data set, put it on GitHub, and install it on another computer.</p>
-<p><strong><em>Submit on Canvas</em></strong> (30 points): your repository link and two install test lines.</p>
+<p><strong><em>Goal</em></strong>: Build a small R package with 1 function and a data set, and put it on GitHub so anyone can install it.</p>
+<p><strong><em>Submit on Canvas</em></strong> (30 points): your repository link and the code to install and run your package.</p>
 <p><strong><em>AI</em></strong>: You may use AI to help write your function. You may <strong>not</strong> use AI to build the package: go through Steps 1–4 yourself.</p>
 <p><strong><em>Tips</em></strong>: Run every code block below <strong>in the RStudio Console</strong>, unless it says <em>“in the file …”</em>. Replace <code>mypkg</code> with your package name and <code>yourname</code> with your GitHub username.</p>
 <hr>
@@ -310,16 +307,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Fix anything it reports until you get <code>0 errors | 0 warnings</code>. Read the message above each problem; most fixes are a missing <code>@param</code> or a missing <code>use_package()</code>.</p></li>
 <li><p><strong>Push:</strong> commit and push to GitHub.</p></li>
-<li><p><strong>Install</strong> on your computer (after <strong>Session → Restart R</strong>) <strong>and</strong> on a classmate’s:</p>
+<li><p><strong>Install</strong> on your computer (after <strong>Session → Restart R</strong>) to make sure it works:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"pak"</span>)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"yourname/mypkg"</span>)</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(mypkg)</span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">example</span>(<span class="st">"count_missing"</span>, <span class="at">package =</span> <span class="st">"mypkg"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Write one line per test, for example: <em>Classmate, macOS 15, R 4.5.1, worked.</em></p></li>
+</div></li>
+<li><p><strong>Submit the install code:</strong> copy the code above into your Canvas submission, with <code>yourname</code>, <code>mypkg</code> and <code>count_missing</code> replaced by your GitHub username, package name and function name. The instructor will run it to install and test your package.</p></li>
 </ol>
-<p>✅ <strong>Done when:</strong> <code>check()</code> is clean, the package is on GitHub, and it installs on both computers.</p>
+<p>✅ <strong>Done when:</strong> <code>check()</code> is clean, the package is on GitHub, and your install code works after a restart.</p>
 <hr>
 </section>
 <section id="grading-30-points" class="level1">
@@ -345,7 +342,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td style="text-align: center;">7</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">README and two install tests</td>
+<td style="text-align: left;">README and install code</td>
 <td style="text-align: center;">7</td>
 </tr>
 <tr class="odd">

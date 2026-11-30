@@ -12,9 +12,9 @@ execute:
   eval: false
 ---
 
-***Goal***: Build a small R package with 1 function and a data set, put it on GitHub, and install it on another computer.
+***Goal***: Build a small R package with 1 function and a data set, and put it on GitHub so anyone can install it.
 
-***Submit on Canvas*** (30 points): your repository link and two install test lines.
+***Submit on Canvas*** (30 points): your repository link and the code to install and run your package.
 
 ***AI***: You may use AI to help write your function. You may **not** use AI to build the package: go through Steps 1–4 yourself.
 
@@ -206,7 +206,7 @@ usethis::use_r("data")
 
 4.  **Push:** commit and push to GitHub.
 
-5.  **Install** on your computer (after **Session → Restart R**) **and** on a classmate's:
+5.  **Install** on your computer (after **Session → Restart R**) to make sure it works:
 
     ```{r}
     install.packages("pak")
@@ -215,9 +215,9 @@ usethis::use_r("data")
     example("count_missing", package = "mypkg")
     ```
 
-    Write one line per test, for example: *Classmate, macOS 15, R 4.5.1, worked.*
+6.  **Submit the install code:** copy the code above into your Canvas submission, with `yourname`, `mypkg` and `count_missing` replaced by your GitHub username, package name and function name. The instructor will run it to install and test your package.
 
-✅ **Done when:** `check()` is clean, the package is on GitHub, and it installs on both computers.
+✅ **Done when:** `check()` is clean, the package is on GitHub, and your install code works after a restart.
 
 ------------------------------------------------------------------------
 
@@ -228,7 +228,7 @@ usethis::use_r("data")
 | 1 working function with an input check |   10   |
 | A data set                             |   6    |
 | Help pages for function and data       |   7    |
-| README and two install tests           |   7    |
+| README and install code                |   7    |
 | **Total**                              | **30** |
 
 **Read more:** *R Packages* (2nd ed.), free at <https://r-pkgs.org>.
