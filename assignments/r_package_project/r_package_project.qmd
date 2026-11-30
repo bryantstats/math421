@@ -1,5 +1,5 @@
 ---
-title: "Project: Build and Release an R Package"
+title: "Project: Build and Share an R Package"
 subtitle: "MATH 421"
 format:
   html:
