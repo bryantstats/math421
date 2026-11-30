@@ -18,7 +18,7 @@ execute:
 
 ***Model***: [starterpkg](https://github.com/bryantstats/math421/tree/main/assignments/r_package_project/starterpkg) is a complete mini package.
 
-***AI***: Allowed, but you must be able to explain every line.
+***AI***: You may use AI to help write your function. You may **not** use AI to build the package: go through Steps 1–4 yourself.
 
 ***Tips***: Run every code block below **in the RStudio Console**, unless it says *"in the file …"*. Replace `mypkg` with your package name and `yourname` with your GitHub username.
 
