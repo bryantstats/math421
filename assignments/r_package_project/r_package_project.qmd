@@ -179,7 +179,7 @@ usethis::use_r("data")
 
 ✅ **Done when:** your function and your data set have help pages, and your function's `@examples` uses your data set.
 
-# Step 4: Release and install
+# Step 4: Push and install
 
 1.  **README:** in `README.Rmd`, describe the package, show an example, and add:
 
@@ -204,7 +204,7 @@ usethis::use_r("data")
 
     Fix anything it reports until you get `0 errors | 0 warnings`. Read the message above each problem; most fixes are a missing `@param` or a missing `use_package()`.
 
-4.  **Release:** commit and push. On GitHub: **Releases → Draft a new release**, tag `v0.1.0`, **Publish release**.
+4.  **Push:** commit and push to GitHub.
 
 5.  **Install** on your computer (after **Session → Restart R**) **and** on a classmate's:
 
@@ -217,7 +217,7 @@ usethis::use_r("data")
 
     Write one line per test, for example: *Classmate, macOS 15, R 4.5.1, worked.*
 
-✅ **Done when:** `check()` is clean, the release exists, and the package installs on both computers.
+✅ **Done when:** `check()` is clean, the package is on GitHub, and it installs on both computers.
 
 ------------------------------------------------------------------------
 
@@ -228,7 +228,7 @@ usethis::use_r("data")
 | 1 working function with an input check |   10   |
 | A data set                             |   6    |
 | Help pages for function and data       |   7    |
-| README, release and two install tests  |   7    |
+| README and two install tests           |   7    |
 | **Total**                              | **30** |
 
 **Read more:** *R Packages* (2nd ed.), free at <https://r-pkgs.org>.

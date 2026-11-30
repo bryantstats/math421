@@ -90,7 +90,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#step-1-set-up" id="toc-step-1-set-up" class="nav-link active" data-scroll-target="#step-1-set-up">Step 1: Set up</a></li>
   <li><a href="#step-2-create-the-package" id="toc-step-2-create-the-package" class="nav-link" data-scroll-target="#step-2-create-the-package">Step 2: Create the package</a></li>
   <li><a href="#step-3-add-a-function-and-a-data-set" id="toc-step-3-add-a-function-and-a-data-set" class="nav-link" data-scroll-target="#step-3-add-a-function-and-a-data-set">Step 3: Add a function and a data set</a></li>
-  <li><a href="#step-4-release-and-install" id="toc-step-4-release-and-install" class="nav-link" data-scroll-target="#step-4-release-and-install">Step 4: Release and install</a></li>
+  <li><a href="#step-4-push-and-install" id="toc-step-4-push-and-install" class="nav-link" data-scroll-target="#step-4-push-and-install">Step 4: Push and install</a></li>
   <li><a href="#grading-30-points" id="toc-grading-30-points" class="nav-link" data-scroll-target="#grading-30-points">Grading (30 points)</a></li>
   </ul>
 </nav>
@@ -125,7 +125,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#step-1-set-up" id="toc-step-1-set-up">Step 1: Set up</a></li>
   <li><a href="#step-2-create-the-package" id="toc-step-2-create-the-package">Step 2: Create the package</a></li>
   <li><a href="#step-3-add-a-function-and-a-data-set" id="toc-step-3-add-a-function-and-a-data-set">Step 3: Add a function and a data set</a></li>
-  <li><a href="#step-4-release-and-install" id="toc-step-4-release-and-install">Step 4: Release and install</a></li>
+  <li><a href="#step-4-push-and-install" id="toc-step-4-push-and-install">Step 4: Push and install</a></li>
   <li><a href="#grading-30-points" id="toc-grading-30-points">Grading (30 points)</a></li>
   </ul>
 </nav>
@@ -291,8 +291,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>✅ <strong>Done when:</strong> your function and your data set have help pages, and your function’s <code>@examples</code> uses your data set.</p>
 </section>
-<section id="step-4-release-and-install" class="level1">
-<h1>Step 4: Release and install</h1>
+<section id="step-4-push-and-install" class="level1">
+<h1>Step 4: Push and install</h1>
 <ol type="1">
 <li><p><strong>README:</strong> in <code>README.Rmd</code>, describe the package, show an example, and add:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## Installation</span></span>
@@ -309,7 +309,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">check</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Fix anything it reports until you get <code>0 errors | 0 warnings</code>. Read the message above each problem; most fixes are a missing <code>@param</code> or a missing <code>use_package()</code>.</p></li>
-<li><p><strong>Release:</strong> commit and push. On GitHub: <strong>Releases → Draft a new release</strong>, tag <code>v0.1.0</code>, <strong>Publish release</strong>.</p></li>
+<li><p><strong>Push:</strong> commit and push to GitHub.</p></li>
 <li><p><strong>Install</strong> on your computer (after <strong>Session → Restart R</strong>) <strong>and</strong> on a classmate’s:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"pak"</span>)</span>
@@ -319,7 +319,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Write one line per test, for example: <em>Classmate, macOS 15, R 4.5.1, worked.</em></p></li>
 </ol>
-<p>✅ <strong>Done when:</strong> <code>check()</code> is clean, the release exists, and the package installs on both computers.</p>
+<p>✅ <strong>Done when:</strong> <code>check()</code> is clean, the package is on GitHub, and it installs on both computers.</p>
 <hr>
 </section>
 <section id="grading-30-points" class="level1">
@@ -345,7 +345,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td style="text-align: center;">7</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">README, release and two install tests</td>
+<td style="text-align: left;">README and two install tests</td>
 <td style="text-align: center;">7</td>
 </tr>
 <tr class="odd">
