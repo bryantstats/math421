@@ -89,7 +89,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#step-1-set-up" id="toc-step-1-set-up" class="nav-link active" data-scroll-target="#step-1-set-up">Step 1: Set up</a></li>
   <li><a href="#step-2-create-the-package" id="toc-step-2-create-the-package" class="nav-link" data-scroll-target="#step-2-create-the-package">Step 2: Create the package</a></li>
-  <li><a href="#step-3-add-a-function-and-the-titanic-data" id="toc-step-3-add-a-function-and-the-titanic-data" class="nav-link" data-scroll-target="#step-3-add-a-function-and-the-titanic-data">Step 3: Add a function and the Titanic data</a></li>
+  <li><a href="#step-3-add-a-function-and-a-data-set" id="toc-step-3-add-a-function-and-a-data-set" class="nav-link" data-scroll-target="#step-3-add-a-function-and-a-data-set">Step 3: Add a function and a data set</a></li>
   <li><a href="#step-4-release-and-install" id="toc-step-4-release-and-install" class="nav-link" data-scroll-target="#step-4-release-and-install">Step 4: Release and install</a></li>
   <li><a href="#grading-30-points" id="toc-grading-30-points" class="nav-link" data-scroll-target="#grading-30-points">Grading (30 points)</a></li>
   </ul>
@@ -124,12 +124,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#step-1-set-up" id="toc-step-1-set-up">Step 1: Set up</a></li>
   <li><a href="#step-2-create-the-package" id="toc-step-2-create-the-package">Step 2: Create the package</a></li>
-  <li><a href="#step-3-add-a-function-and-the-titanic-data" id="toc-step-3-add-a-function-and-the-titanic-data">Step 3: Add a function and the Titanic data</a></li>
+  <li><a href="#step-3-add-a-function-and-a-data-set" id="toc-step-3-add-a-function-and-a-data-set">Step 3: Add a function and a data set</a></li>
   <li><a href="#step-4-release-and-install" id="toc-step-4-release-and-install">Step 4: Release and install</a></li>
   <li><a href="#grading-30-points" id="toc-grading-30-points">Grading (30 points)</a></li>
   </ul>
 </nav>
-<p><strong><em>Goal</em></strong>: Build a small R package with 1 function and the Titanic data set, put it on GitHub, and install it on another computer.</p>
+<p><strong><em>Goal</em></strong>: Build a small R package with 1 function and a data set, put it on GitHub, and install it on another computer.</p>
 <p><strong><em>Submit on Canvas</em></strong> (30 points): your repository link, your release link, and two install test lines.</p>
 <p><strong><em>Model</em></strong>: <a href="https://github.com/bryantstats/math421/tree/main/assignments/r_package_project/starterpkg">starterpkg</a> is a complete mini package.</p>
 <p><strong><em>AI</em></strong>: You may use AI to help write your function. You may <strong>not</strong> use AI to build the package: go through Steps 1–4 yourself.</p>
@@ -194,9 +194,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Commit and push in GitHub Desktop after every step.</p>
 <p>✅ <strong>Done when:</strong> your GitHub repository shows <code>DESCRIPTION</code> at the top level.</p>
 </section>
-<section id="step-3-add-a-function-and-the-titanic-data" class="level1">
-<h1>Step 3: Add a function and the Titanic data</h1>
-<p><strong>Function.</strong> Write <strong>one function of your own</strong> that works on a data frame such as <code>titanic</code>. Below is an example to follow. Create its file:</p>
+<section id="step-3-add-a-function-and-a-data-set" class="level1">
+<h1>Step 3: Add a function and a data set</h1>
+<p><strong>Function.</strong> Write <strong>one function of your own</strong> that works on a data frame such as your data set. Below is an example to follow. Create its file:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>usethis<span class="sc">::</span><span class="fu">use_r</span>(<span class="st">"count_missing"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -254,7 +254,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Base R functions such as <code>mean()</code> need nothing. For <code>median()</code> or <code>head()</code>, write <code>stats::median()</code> and <code>utils::head()</code>.</p>
 </div>
 </div>
-<p><strong>Data set.</strong> Read the Titanic data and save it into the package:</p>
+<p><strong>Data set.</strong> Pick a data set and save it into the package. The example below uses the Titanic data; replace <code>titanic</code> with your data set’s name:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>titanic <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://raw.githubusercontent.com/bryantstats/math421/main/data/titanic.csv"</span>)</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>usethis<span class="sc">::</span><span class="fu">use_data</span>(titanic)   <span class="co"># saves data/titanic.rda</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -263,7 +263,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>usethis<span class="sc">::</span><span class="fu">use_r</span>(<span class="st">"data"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><strong>In the file</strong> <code>R/data.R</code>, write:</p>
+<p><strong>In the file</strong> <code>R/data.R</code>, document your data set. For the Titanic example:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">#' Titanic passengers</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co">#'</span></span>
@@ -290,7 +290,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a><span class="co">#'   &lt;https://www.kaggle.com/c/titanic/data&gt;</span></span>
 <span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a><span class="st">"titanic"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>✅ <strong>Done when:</strong> your function and <code>titanic</code> have help pages, and your function’s <code>@examples</code> uses <code>titanic</code>.</p>
+<p>✅ <strong>Done when:</strong> your function and your data set have help pages, and your function’s <code>@examples</code> uses your data set.</p>
 </section>
 <section id="step-4-release-and-install" class="level1">
 <h1>Step 4: Release and install</h1>
@@ -335,23 +335,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">1 working function with an input check</td>
-<td style="text-align: center;">8</td>
+<td style="text-align: center;">10</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Titanic data set</td>
-<td style="text-align: center;">5</td>
+<td style="text-align: left;">A data set</td>
+<td style="text-align: center;">6</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Help pages for function and data</td>
-<td style="text-align: center;">6</td>
+<td style="text-align: center;">7</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>check()</code>: 0 errors, 0 warnings</td>
-<td style="text-align: center;">5</td>
+<td style="text-align: left;">README, release and two install tests</td>
+<td style="text-align: center;">7</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">README, release and two install tests</td>
-<td style="text-align: center;">6</td>
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: center;"><strong>30</strong></td>
 </tr>
 </tbody>
 </table>

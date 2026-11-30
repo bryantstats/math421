@@ -12,7 +12,7 @@ execute:
   eval: false
 ---
 
-***Goal***: Build a small R package with 1 function and the Titanic data set, put it on GitHub, and install it on another computer.
+***Goal***: Build a small R package with 1 function and a data set, put it on GitHub, and install it on another computer.
 
 ***Submit on Canvas*** (30 points): your repository link, your release link, and two install test lines.
 
@@ -76,9 +76,9 @@ Commit and push in GitHub Desktop after every step.
 
 ✅ **Done when:** your GitHub repository shows `DESCRIPTION` at the top level.
 
-# Step 3: Add a function and the Titanic data
+# Step 3: Add a function and a data set
 
-**Function.** Write **one function of your own** that works on a data frame such as `titanic`. Below is an example to follow. Create its file:
+**Function.** Write **one function of your own** that works on a data frame such as your data set. Below is an example to follow. Create its file:
 
 ```{r}
 usethis::use_r("count_missing")
@@ -137,7 +137,7 @@ adults_only <- function(data) {
 Base R functions such as `mean()` need nothing. For `median()` or `head()`, write `stats::median()` and `utils::head()`.
 :::
 
-**Data set.** Read the Titanic data and save it into the package:
+**Data set.** Pick a data set and save it into the package. The example below uses the Titanic data; replace `titanic` with your data set's name:
 
 ```{r}
 titanic <- read.csv("https://raw.githubusercontent.com/bryantstats/math421/main/data/titanic.csv")
@@ -150,7 +150,7 @@ Then create the documentation file:
 usethis::use_r("data")
 ```
 
-**In the file** `R/data.R`, write:
+**In the file** `R/data.R`, document your data set. For the Titanic example:
 
 ```{r}
 #' Titanic passengers
@@ -179,7 +179,7 @@ usethis::use_r("data")
 "titanic"
 ```
 
-✅ **Done when:** your function and `titanic` have help pages, and your function's `@examples` uses `titanic`.
+✅ **Done when:** your function and your data set have help pages, and your function's `@examples` uses your data set.
 
 # Step 4: Release and install
 
@@ -227,10 +227,10 @@ usethis::use_r("data")
 
 | Component                             | Points |
 |:--------------------------------------|:------:|
-| 1 working function with an input check |   8    |
-| Titanic data set                       |   5    |
-| Help pages for function and data      |   6    |
-| `check()`: 0 errors, 0 warnings       |   5    |
-| README, release and two install tests |   6    |
+| 1 working function with an input check |   10   |
+| A data set                             |   6    |
+| Help pages for function and data       |   7    |
+| README, release and two install tests  |   7    |
+| **Total**                              | **30** |
 
 **Read more:** *R Packages* (2nd ed.), free at <https://r-pkgs.org>.
