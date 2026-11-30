@@ -91,7 +91,7 @@ Then **in the file** `R/count_missing.R` write:
 #' @return A named numeric vector: the number of `NA` values in each column.
 #' @export
 #' @examples
-#' count_missing(titanic)
+#' count_missing(imdb)
 count_missing <- function(data) {
   if (!is.data.frame(data)) {
     stop("`data` must be a data frame.", call. = FALSE)
@@ -127,19 +127,19 @@ usethis::use_package("dplyr")
 2.  In your function, write `package::function()`:
 
 ```{r}
-adults_only <- function(data) {
-  dplyr::filter(data, Age >= 18)
+top_rated <- function(data) {
+  dplyr::filter(data, IMDB_Rating >= 8.5)
 }
 ```
 
 Base R functions such as `mean()` need nothing. For `median()` or `head()`, write `stats::median()` and `utils::head()`.
 :::
 
-**Data set.** Pick a data set and save it into the package. The example below uses the Titanic data; replace `titanic` with your data set's name:
+**Data set.** Pick a data set and save it into the package. The example below uses the IMDB top 1000 movies data; replace `imdb` with your data set's name:
 
 ```{r}
-titanic <- read.csv("https://raw.githubusercontent.com/bryantstats/math421/main/data/titanic.csv")
-usethis::use_data(titanic)   # saves data/titanic.rda
+imdb <- read.csv("https://raw.githubusercontent.com/bryantstats/math421/main/data/imdb_top_1000.csv")
+usethis::use_data(imdb)   # saves data/imdb.rda
 ```
 
 Then create the documentation file:
@@ -148,33 +148,37 @@ Then create the documentation file:
 usethis::use_r("data")
 ```
 
-**In the file** `R/data.R`, document your data set. For the Titanic example:
+**In the file** `R/data.R`, document your data set. For the IMDB example:
 
 ```{r}
-#' Titanic passengers
+#' IMDB top 1000 movies
 #'
-#' Information on 891 passengers of the Titanic, which sank on its first
-#' voyage in April 1912, and whether each passenger survived.
+#' The 1000 highest-rated movies on IMDB, with their ratings, genre,
+#' director, main cast and box-office earnings.
 #'
-#' @format A data frame with 891 rows and 12 columns:
+#' @format A data frame with 1000 rows and 16 columns:
 #' \describe{
-#'   \item{PassengerId}{Passenger ID number, 1 to 891.}
-#'   \item{Survived}{Whether the passenger survived: 0 = no, 1 = yes.}
-#'   \item{Pclass}{Ticket class: 1 = first, 2 = second, 3 = third.}
-#'   \item{Name}{Passenger name, with title (for example "Mr." or "Miss.").}
-#'   \item{Sex}{"male" or "female".}
-#'   \item{Age}{Age in years. Below 1 for babies; `NA` for 177 passengers.}
-#'   \item{SibSp}{Number of siblings and spouses also on board.}
-#'   \item{Parch}{Number of parents and children also on board.}
-#'   \item{Ticket}{Ticket number.}
-#'   \item{Fare}{Ticket price, in British pounds.}
-#'   \item{Cabin}{Cabin number. Empty ("") for 687 passengers.}
-#'   \item{Embarked}{Port where the passenger boarded: C = Cherbourg,
-#'     Q = Queenstown, S = Southampton. Empty ("") for 2 passengers.}
+#'   \item{Poster_Link}{Link to the movie poster image on IMDB.}
+#'   \item{Series_Title}{Movie title.}
+#'   \item{Released_Year}{Year of release, 1920 to 2020, stored as text
+#'     (one movie has "PG" instead of a year).}
+#'   \item{Certificate}{Age rating (for example "A", "UA", "U"). Empty ("")
+#'     for 101 movies.}
+#'   \item{Runtime}{Length of the movie, as text (for example "142 min").}
+#'   \item{Genre}{One or more genres, separated by commas.}
+#'   \item{IMDB_Rating}{Average IMDB user rating, from 7.6 to 9.3.}
+#'   \item{Overview}{A short summary of the plot.}
+#'   \item{Meta_score}{Critics' score on Metacritic, from 28 to 100. `NA`
+#'     for 157 movies.}
+#'   \item{Director}{Name of the director.}
+#'   \item{Star1,Star2,Star3,Star4}{Names of the four main actors.}
+#'   \item{No_of_Votes}{Number of IMDB users who rated the movie.}
+#'   \item{Gross}{US box-office earnings in dollars, as text with commas
+#'     (for example "28,341,469"). Empty ("") for 169 movies.}
 #' }
-#' @source Kaggle, "Titanic - Machine Learning from Disaster" (training set),
-#'   <https://www.kaggle.com/c/titanic/data>
-"titanic"
+#' @source Kaggle, "IMDB Movies Dataset" (Top 1000 movies and TV shows),
+#'   <https://www.kaggle.com/datasets/harshitshankhdhar/imdb-dataset-of-top-1000-movies-and-tv-shows>
+"imdb"
 ```
 
 ✅ **Done when:** your function and your data set have help pages, and your function's `@examples` uses your data set.
@@ -212,10 +216,10 @@ usethis::use_r("data")
     install.packages("pak")
     pak::pak("yourname/mypkg")
     library(mypkg)
-    count_missing(titanic)
+    count_missing(imdb)
     ```
 
-6.  **Submit the install code:** copy the code above into your Canvas submission, with `yourname`, `mypkg`, `count_missing` and `titanic` replaced by your GitHub username, package name, function name and data set name. The instructor will run it to install and test your package.
+6.  **Submit the install code:** copy the code above into your Canvas submission, with `yourname`, `mypkg`, `count_missing` and `imdb` replaced by your GitHub username, package name, function name and data set name. The instructor will run it to install and test your package.
 
 ✅ **Done when:** `check()` is clean, the package is on GitHub, and your install code works after a restart.
 
