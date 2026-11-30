@@ -22,7 +22,7 @@
 |14. Functions: Loop| [Slides](gganimate/18_writing_functions.html) | |[Assignment 14](assignments/assignment14_optional.html) | 
 |15. Quarto Dashboards| [Slides](slides/quarto_dashboards.html), [qmd](slides/quarto_dashboards.qmd) | | | 
 |**Dashboard Project**|[html](assignments/final/dashboard_project.html), [qmd](assignments/final/dashboard_project.qmd) | | [Bonus (NEISS)](assignments/final/dashboard_project.html#bonus---what-sends-americans-to-the-er) | 
-|**R Package Project**| | | [html](assignments/r_package_project/r_package_project.html), [qmd](assignments/r_package_project/r_package_project.qmd) | 
+|**R Package Project**|[html](assignments/r_package_project/r_package_project.html), [qmd](assignments/r_package_project/r_package_project.qmd) | | | 
 |**Final Exam**|Monday, Dec. 14, 12:00pm | | |
 
 
