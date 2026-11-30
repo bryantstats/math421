@@ -206,6 +206,14 @@ usethis::use_r("data")
     devtools::check()
     ```
 
+    What each line does:
+
+    | Code | What it does |
+    |------------------------------------|------------------------------------|
+    | `document()` | Rebuilds the help pages in `man/` and the `NAMESPACE` file from your `#'` lines, so they match your latest code. |
+    | `build_readme()` | Runs the code in `README.Rmd` and writes the result to `README.md`, the front page GitHub shows. Run it every time you edit `README.Rmd`. |
+    | `check()` | Builds your package and tests it the way CRAN would: it installs it, runs every `@examples`, and looks for missing documentation, missing packages in `DESCRIPTION`, and other problems. It ends with a summary counting errors, warnings and notes. |
+
     Fix anything it reports until you get `0 errors | 0 warnings`. Read the message above each problem; most fixes are a missing `@param` or a missing `use_package()`.
 
 4.  **Push:** commit and push to GitHub.
