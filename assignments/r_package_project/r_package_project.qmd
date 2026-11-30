@@ -212,10 +212,10 @@ usethis::use_r("data")
     install.packages("pak")
     pak::pak("yourname/mypkg")
     library(mypkg)
-    example("count_missing", package = "mypkg")
+    count_missing(titanic)
     ```
 
-6.  **Submit the install code:** copy the code above into your Canvas submission, with `yourname`, `mypkg` and `count_missing` replaced by your GitHub username, package name and function name. The instructor will run it to install and test your package.
+6.  **Submit the install code:** copy the code above into your Canvas submission, with `yourname`, `mypkg`, `count_missing` and `titanic` replaced by your GitHub username, package name, function name and data set name. The instructor will run it to install and test your package.
 
 ✅ **Done when:** `check()` is clean, the package is on GitHub, and your install code works after a restart.
 
