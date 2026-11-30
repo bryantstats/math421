@@ -1,6 +1,6 @@
 ---
 title: "Project: Build and Release an R Package"
-subtitle: "MATH 421 · Optional (extra credit)"
+subtitle: "MATH 421"
 format:
   html:
     toc: true
