@@ -251,7 +251,6 @@ Your topic can be:
 
 - Use the years **2019 to 2025**.
 - Your topic must have at least **200 cases** where the patient was admitted, transferred or held for observation (`Disposition` 2, 4 or 5) in 2019–2025, so that the admission results (and the optional model) are possible.
-- **Each topic can be taken by only one student**, first come, first served: [sign-up sheet link]. Choose by [date].
 - Broad topics such as stairs, floors or beds need a sharper focus, for example *stairs among people 65 and older*.
 - Some activities have no code of their own (pickleball, for example, is coded under a broader ball-sports code). If your topic is one of them, find the cases in the narrative, and read some of them to check that they really are about your topic:
 
