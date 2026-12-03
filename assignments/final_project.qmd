@@ -50,7 +50,7 @@ NEISS is run by the U.S. **Consumer Product Safety Commission (CPSC)**. About 10
 
 ### Get the data
 
-- **Yearly data files** (`.tsv`), one per year. For example, 2025: https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2025/neiss2025.tsv. Change `2025` in the link (twice) to get other years.
+- **Yearly data files** (`.tsv`), one per year: [2019](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2019/neiss2019.tsv), [2020](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2020/neiss2020.tsv), [2021](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2021/neiss2021.tsv), [2022](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2022/neiss2022.tsv), [2023](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2023/neiss2023.tsv), [2024](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2024/neiss2024.tsv), [2025](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2025/neiss2025.tsv).
 - **Lookup files** (code → label), ready to join to the data: [sex](https://bryantstats.github.io/math421/data/neiss/sex.csv), [disposition](https://bryantstats.github.io/math421/data/neiss/disposition.csv), [location](https://bryantstats.github.io/math421/data/neiss/location.csv), [body part](https://bryantstats.github.io/math421/data/neiss/body_part.csv), [diagnosis](https://bryantstats.github.io/math421/data/neiss/diagnosis.csv) and [products](https://bryantstats.github.io/math421/data/neiss/products.csv). See Question 3.
 - **Coding manual:** [January 2025 NEISS Coding Manual](https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf). This is your main reference for every code.
 - **Data dictionary:** [Excel file](https://www.cpsc.gov/s3fs-public/DataDictionary042022.xlsx)
@@ -66,7 +66,7 @@ Size of the files:
 
 All files have the same 25 columns. We start at 2019 because CPSC changed several variables that year, including a longer narrative.
 
-A way to read one file:
+A way to read one file, after downloading [`neiss2025.tsv`](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2025/neiss2025.tsv) to your project folder:
 
 ```r
 library(tidyverse)
@@ -126,7 +126,7 @@ df <- df %>% filter(!is.na(date), !is.na(Weight))
 
 ### Question 2
 
-**Age.** Create a variable `age` in years, using the coding manual: ages above 200 are months (215 = 15 months old). `Age = 0` means "age not recorded" (45 cases in 2025): make it `NA`.
+**Age.** Create a variable `age` in years, using the [coding manual](https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf): ages above 200 are months (215 = 15 months old). `Age = 0` means "age not recorded" (45 cases in 2025): make it `NA`.
 
 *Hint:* First `Age = as.numeric(Age)`. Then `case_when()` with three cases: `Age == 0 ~ NA`, `Age > 200 ~ (Age - 200) / 12`, and `TRUE ~ Age`.
 
@@ -180,11 +180,11 @@ The column names must match: `Body_Part` in the data and in the lookup file. The
 Read the lookup files with `col_types = cols(.default = "c")`, like the data, so that the codes are text on both sides. A join cannot match text with numbers.
 :::
 
-*Hint:* Do the same as for `Body_Part` with `sex.csv`, `diagnosis.csv`, `disposition.csv` and `location.csv`. Check that `nrow(df)` does not change.
+*Hint:* Do the same as for `Body_Part` with [`sex.csv`](https://bryantstats.github.io/math421/data/neiss/sex.csv), [`diagnosis.csv`](https://bryantstats.github.io/math421/data/neiss/diagnosis.csv), [`disposition.csv`](https://bryantstats.github.io/math421/data/neiss/disposition.csv) and [`location.csv`](https://bryantstats.github.io/math421/data/neiss/location.csv). Check that `nrow(df)` does not change.
 
 ### Question 4
 
-**Hidden missing values.** In NEISS, a missing value is usually not `NA` but a normal-looking code. These are the codes for "not recorded" (from the coding manual):
+**Hidden missing values.** In NEISS, a missing value is usually not `NA` but a normal-looking code. These are the codes for "not recorded" (from the [coding manual](https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf)):
 
 | Variable | Code | Label after the join (Question 3) | Meaning |
 |:--|:--|:--|:--|
@@ -235,7 +235,7 @@ In Part 2 you build the data for **one topic**, and then answer the same questio
 
 ::: callout-note
 ## Example topic: ladders
-The code examples in Part 2 use **ladders**: stepladders (code 618), extension or straight ladders (4077), and other ladders (4078). Replace the ladder codes with your own. For 2.5, see the ladder example: the [dashboard](final/ladder_example/ladder_dashboard.html) and its [code](final/ladder_example/ladder_dashboard.qmd).
+The code examples in Part 2 use **ladders**: stepladders (code 618), extension or straight ladders (4077), and other ladders (4078). Replace the ladder codes with your own. For 2.5, see the ladder example: the [dashboard](final/ladder_example/ladder_dashboard.html), its [code](final/ladder_example/ladder_dashboard.qmd), and its data, [`ladders.rds`](final/ladder_example/data/ladders.rds) and [`products.csv`](final/ladder_example/data/products.csv).
 
 Ladders is the example, so it cannot be chosen as a topic.
 :::
@@ -264,7 +264,7 @@ filter(str_detect(Narrative_1, "PICKLEBALL"))
 
 #### Question 8
 
-**Find your codes.** Look up your product codes in `products.csv` or in the coding manual. For ladders:
+**Find your codes.** Look up your product codes in [`products.csv`](https://bryantstats.github.io/math421/data/neiss/products.csv) or in the [coding manual](https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf). For ladders:
 
 ```r
 products %>% filter(str_detect(product, "ladder|Ladder"))
@@ -274,7 +274,7 @@ This finds stepladders (618), extension or straight ladders (4077), and other la
 
 #### Question 9
 
-**Filter each year, and combine.** Read each year from 2019 to 2025, and keep only the visits of your topic, in **any** of the three product columns. Then stack the years with `bind_rows()`:
+**Filter each year, and combine.** Read each year from 2019 to 2025 ([2019](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2019/neiss2019.tsv), [2020](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2020/neiss2020.tsv), [2021](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2021/neiss2021.tsv), [2022](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2022/neiss2022.tsv), [2023](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2023/neiss2023.tsv), [2024](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2024/neiss2024.tsv), [2025](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2025/neiss2025.tsv)), and keep only the visits of your topic, in **any** of the three product columns. Then stack the years with `bind_rows()`:
 
 ```r
 codes <- c("618", "4077", "4078")   # ladders: replace with your codes, as text
@@ -447,8 +447,8 @@ Do not put everything from your notebook in the dashboard: choose what matters m
 
 Tips:
 
-- Look at the ladder example: the [dashboard](final/ladder_example/ladder_dashboard.html) and its [code](final/ladder_example/ladder_dashboard.qmd).
-- Start from the [static dashboard template](final/dashboard_templates/q2_static.qmd).
+- Look at the ladder example: the [dashboard](final/ladder_example/ladder_dashboard.html), its [code](final/ladder_example/ladder_dashboard.qmd), and its data, [`ladders.rds`](final/ladder_example/data/ladders.rds) and [`products.csv`](final/ladder_example/data/products.csv).
+- Start from the static dashboard template: [`q2_static.qmd`](final/dashboard_templates/q2_static.qmd) (see it rendered: [`q2_static.html`](final/dashboard_templates/q2_static.html)).
 - Read your `topic.rds` file at the top of the dashboard, and put the file in the same folder. Do not use paths like `C://Users/...`.
 - A static dashboard is a single `.html` file. Render it and publish it on your GitHub page, like your notebook. You do not need Posit Connect Cloud.
 - Reuse your plot and table code from 2.3 and 2.4. To make a plot interactive, save it as `p` and print `ggplotly(p)`.
@@ -531,7 +531,7 @@ You may use AI tools to write and debug code. Two rules:
 - **Your interpretations, summaries and slides must be in your own words.**
 - **You must be able to explain any code you submit.** If you cannot explain it during the questions, it does not count as your work.
 
-An AI tool has not read the coding manual and has not seen your data. It often writes code that runs but gives a wrong number, for example by counting rows instead of summing weights, or by missing `Product_2` and `Product_3`. Check its work.
+An AI tool has not read the [coding manual](https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf) and has not seen your data. It often writes code that runs but gives a wrong number, for example by counting rows instead of summing weights, or by missing `Product_2` and `Product_3`. Check its work.
 
 ### What to submit
 

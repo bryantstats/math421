@@ -2371,7 +2371,7 @@ vertical-align: -.125em;
 <section id="get-the-data" class="level3">
 <h3 class="anchored" data-anchor-id="get-the-data">Get the data</h3>
 <ul>
-<li><strong>Yearly data files</strong> (<code>.tsv</code>), one per year. For example, 2025: <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2025/neiss2025.tsv" class="uri">https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2025/neiss2025.tsv</a>. Change <code>2025</code> in the link (twice) to get other years.</li>
+<li><strong>Yearly data files</strong> (<code>.tsv</code>), one per year: <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2019/neiss2019.tsv">2019</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2020/neiss2020.tsv">2020</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2021/neiss2021.tsv">2021</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2022/neiss2022.tsv">2022</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2023/neiss2023.tsv">2023</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2024/neiss2024.tsv">2024</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2025/neiss2025.tsv">2025</a>.</li>
 <li><strong>Lookup files</strong> (code → label), ready to join to the data: <a href="https://bryantstats.github.io/math421/data/neiss/sex.csv">sex</a>, <a href="https://bryantstats.github.io/math421/data/neiss/disposition.csv">disposition</a>, <a href="https://bryantstats.github.io/math421/data/neiss/location.csv">location</a>, <a href="https://bryantstats.github.io/math421/data/neiss/body_part.csv">body part</a>, <a href="https://bryantstats.github.io/math421/data/neiss/diagnosis.csv">diagnosis</a> and <a href="https://bryantstats.github.io/math421/data/neiss/products.csv">products</a>. See Question 3.</li>
 <li><strong>Coding manual:</strong> <a href="https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf">January 2025 NEISS Coding Manual</a>. This is your main reference for every code.</li>
 <li><strong>Data dictionary:</strong> <a href="https://www.cpsc.gov/s3fs-public/DataDictionary042022.xlsx">Excel file</a></li>
@@ -2426,7 +2426,7 @@ vertical-align: -.125em;
 </tbody>
 </table>
 <p>All files have the same 25 columns. We start at 2019 because CPSC changed several variables that year, including a longer narrative.</p>
-<p>A way to read one file:</p>
+<p>A way to read one file, after downloading <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2025/neiss2025.tsv"><code>neiss2025.tsv</code></a> to your project folder:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Read all columns as text first: most columns are codes, not numbers.</span></span>
@@ -2551,7 +2551,7 @@ Important
 </section>
 <section id="question-2" class="level3">
 <h3 class="anchored" data-anchor-id="question-2">Question 2</h3>
-<p><strong>Age.</strong> Create a variable <code>age</code> in years, using the coding manual: ages above 200 are months (215 = 15 months old). <code>Age = 0</code> means “age not recorded” (45 cases in 2025): make it <code>NA</code>.</p>
+<p><strong>Age.</strong> Create a variable <code>age</code> in years, using the <a href="https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf">coding manual</a>: ages above 200 are months (215 = 15 months old). <code>Age = 0</code> means “age not recorded” (45 cases in 2025): make it <code>NA</code>.</p>
 <p><em>Hint:</em> First <code>Age = as.numeric(Age)</code>. Then <code>case_when()</code> with three cases: <code>Age == 0 ~ NA</code>, <code>Age &gt; 200 ~ (Age - 200) / 12</code>, and <code>TRUE ~ Age</code>.</p>
 <p>Then create the age groups with this code:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span></span>
@@ -2646,11 +2646,11 @@ Important
 <p>Read the lookup files with <code>col_types = cols(.default = &quot;c&quot;)</code>, like the data, so that the codes are text on both sides. A join cannot match text with numbers.</p>
 </div>
 </div>
-<p><em>Hint:</em> Do the same as for <code>Body_Part</code> with <code>sex.csv</code>, <code>diagnosis.csv</code>, <code>disposition.csv</code> and <code>location.csv</code>. Check that <code>nrow(df)</code> does not change.</p>
+<p><em>Hint:</em> Do the same as for <code>Body_Part</code> with <a href="https://bryantstats.github.io/math421/data/neiss/sex.csv"><code>sex.csv</code></a>, <a href="https://bryantstats.github.io/math421/data/neiss/diagnosis.csv"><code>diagnosis.csv</code></a>, <a href="https://bryantstats.github.io/math421/data/neiss/disposition.csv"><code>disposition.csv</code></a> and <a href="https://bryantstats.github.io/math421/data/neiss/location.csv"><code>location.csv</code></a>. Check that <code>nrow(df)</code> does not change.</p>
 </section>
 <section id="question-4" class="level3">
 <h3 class="anchored" data-anchor-id="question-4">Question 4</h3>
-<p><strong>Hidden missing values.</strong> In NEISS, a missing value is usually not <code>NA</code> but a normal-looking code. These are the codes for “not recorded” (from the coding manual):</p>
+<p><strong>Hidden missing values.</strong> In NEISS, a missing value is usually not <code>NA</code> but a normal-looking code. These are the codes for “not recorded” (from the <a href="https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf">coding manual</a>):</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -2739,7 +2739,7 @@ Important
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The code examples in Part 2 use <strong>ladders</strong>: stepladders (code 618), extension or straight ladders (4077), and other ladders (4078). Replace the ladder codes with your own. For 2.5, see the ladder example: the <a href="final/ladder_example/ladder_dashboard.html">dashboard</a> and its <a href="final/ladder_example/ladder_dashboard.qmd">code</a>.</p>
+<p>The code examples in Part 2 use <strong>ladders</strong>: stepladders (code 618), extension or straight ladders (4077), and other ladders (4078). Replace the ladder codes with your own. For 2.5, see the ladder example: the <a href="final/ladder_example/ladder_dashboard.html">dashboard</a>, its <a href="final/ladder_example/ladder_dashboard.qmd">code</a>, and its data, <a href="final/ladder_example/data/ladders.rds"><code>ladders.rds</code></a> and <a href="final/ladder_example/data/products.csv"><code>products.csv</code></a>.</p>
 <p>Ladders is the example, so it cannot be chosen as a topic.</p>
 </div>
 </div>
@@ -2764,13 +2764,13 @@ Important
 <h3 class="anchored" data-anchor-id="get-your-topics-data">2.2 Get Your Topic’s Data</h3>
 <section id="question-8" class="level4">
 <h4 class="anchored" data-anchor-id="question-8">Question 8</h4>
-<p><strong>Find your codes.</strong> Look up your product codes in <code>products.csv</code> or in the coding manual. For ladders:</p>
+<p><strong>Find your codes.</strong> Look up your product codes in <a href="https://bryantstats.github.io/math421/data/neiss/products.csv"><code>products.csv</code></a> or in the <a href="https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf">coding manual</a>. For ladders:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>products <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="fu">str_detect</span>(product, <span class="st">&quot;ladder|Ladder&quot;</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This finds stepladders (618), extension or straight ladders (4077), and other ladders (4078). It also finds fire escape devices (711), whose name says “excluding ladders”: read the list, and keep only the codes that are really your topic.</p>
 </section>
 <section id="question-9" class="level4">
 <h4 class="anchored" data-anchor-id="question-9">Question 9</h4>
-<p><strong>Filter each year, and combine.</strong> Read each year from 2019 to 2025, and keep only the visits of your topic, in <strong>any</strong> of the three product columns. Then stack the years with <code>bind_rows()</code>:</p>
+<p><strong>Filter each year, and combine.</strong> Read each year from 2019 to 2025 (<a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2019/neiss2019.tsv">2019</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2020/neiss2020.tsv">2020</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2021/neiss2021.tsv">2021</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2022/neiss2022.tsv">2022</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2023/neiss2023.tsv">2023</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2024/neiss2024.tsv">2024</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2025/neiss2025.tsv">2025</a>), and keep only the visits of your topic, in <strong>any</strong> of the three product columns. Then stack the years with <code>bind_rows()</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>codes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;618&quot;</span>, <span class="st">&quot;4077&quot;</span>, <span class="st">&quot;4078&quot;</span>)   <span class="co"># ladders: replace with your codes, as text</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>d19 <span class="ot">&lt;-</span> <span class="fu">read_tsv</span>(<span class="st">&quot;neiss2019.tsv&quot;</span>, <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">.default =</span> <span class="st">&quot;c&quot;</span>), <span class="at">quote =</span> <span class="st">&quot;&quot;</span>) <span class="sc">%&gt;%</span></span>
@@ -2963,8 +2963,8 @@ Important
 <p>Do not put everything from your notebook in the dashboard: choose what matters most.</p>
 <p>Tips:</p>
 <ul>
-<li>Look at the ladder example: the <a href="final/ladder_example/ladder_dashboard.html">dashboard</a> and its <a href="final/ladder_example/ladder_dashboard.qmd">code</a>.</li>
-<li>Start from the <a href="final/dashboard_templates/q2_static.qmd">static dashboard template</a>.</li>
+<li>Look at the ladder example: the <a href="final/ladder_example/ladder_dashboard.html">dashboard</a>, its <a href="final/ladder_example/ladder_dashboard.qmd">code</a>, and its data, <a href="final/ladder_example/data/ladders.rds"><code>ladders.rds</code></a> and <a href="final/ladder_example/data/products.csv"><code>products.csv</code></a>.</li>
+<li>Start from the static dashboard template: <a href="final/dashboard_templates/q2_static.qmd"><code>q2_static.qmd</code></a> (see it rendered: <a href="final/dashboard_templates/q2_static.html"><code>q2_static.html</code></a>).</li>
 <li>Read your <code>topic.rds</code> file at the top of the dashboard, and put the file in the same folder. Do not use paths like <code>C://Users/...</code>.</li>
 <li>A static dashboard is a single <code>.html</code> file. Render it and publish it on your GitHub page, like your notebook. You do not need Posit Connect Cloud.</li>
 <li>Reuse your plot and table code from 2.3 and 2.4. To make a plot interactive, save it as <code>p</code> and print <code>ggplotly(p)</code>.</li>
@@ -3049,7 +3049,7 @@ Important
 <li><strong>Your interpretations, summaries and slides must be in your own words.</strong></li>
 <li><strong>You must be able to explain any code you submit.</strong> If you cannot explain it during the questions, it does not count as your work.</li>
 </ul>
-<p>An AI tool has not read the coding manual and has not seen your data. It often writes code that runs but gives a wrong number, for example by counting rows instead of summing weights, or by missing <code>Product_2</code> and <code>Product_3</code>. Check its work.</p>
+<p>An AI tool has not read the <a href="https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf">coding manual</a> and has not seen your data. It often writes code that runs but gives a wrong number, for example by counting rows instead of summing weights, or by missing <code>Product_2</code> and <code>Product_3</code>. Check its work.</p>
 </section>
 <section id="what-to-submit" class="level3">
 <h3 class="anchored" data-anchor-id="what-to-submit">What to submit</h3>
