@@ -42,11 +42,11 @@ All numbers are **national estimates** (sums of the NEISS weights), not counts o
 
 # Overview
 
-## Row {height=20%}
+## Row
 
 ```{r}
 #| content: valuebox
-#| title: "Estimated ER visits, 2019-2025"
+#| title: "Estimated ER visits"
 list(icon = "hospital", color = "primary",
      value = format(round(sum(topic$Weight)), big.mark = ","))
 ```
@@ -60,12 +60,12 @@ list(icon = "clipboard-data", color = "secondary",
 
 ```{r}
 #| content: valuebox
-#| title: "Admitted, transferred or observed"
+#| title: "Admitted or observed"
 list(icon = "heart-pulse", color = "danger",
      value = paste0(round(pct_admitted, 1), "%"))
 ```
 
-## Row {height=80%}
+## Row
 
 ```{r}
 #| title: Ladder ER visits did not drop in 2020
