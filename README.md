@@ -23,6 +23,7 @@
 |15. Quarto Dashboards| [Slides](slides/quarto_dashboards.html), [qmd](slides/quarto_dashboards.qmd) | | | 
 |**Dashboard Project**|[html](assignments/final/dashboard_project.html), [qmd](assignments/final/dashboard_project.qmd) | | [Bonus (NEISS)](assignments/final/dashboard_project.html#bonus---what-sends-americans-to-the-er) | 
 |**R Package Project**|[html](assignments/r_package_project/r_package_project.html), [qmd](assignments/r_package_project/r_package_project.qmd) | | | 
-|**Final Exam**|Monday, Dec. 14, 12:00pm | | |
+|**Final Project**|[html](assignments/final_project.html), [qmd](assignments/final_project.qmd) <br> Example (ladders): [dashboard](assignments/final/ladder_example/ladder_dashboard.html), [qmd](assignments/final/ladder_example/ladder_dashboard.qmd), [data](assignments/final/ladder_example/data/ladders.rds) | | |
+|**Final Exam**|Monday, Dec. 14, 12:00pm: final project presentations | | |
 
 
