@@ -2310,8 +2310,7 @@ vertical-align: -.125em;
 
 <section id="at-a-glance" class="level2">
 <h2 class="anchored" data-anchor-id="at-a-glance">At a Glance</h2>
-<p>Every year, millions of Americans go to an emergency room (ER) with an injury linked to an everyday product: stairs, beds, bicycles, basketballs, ladders. In this project you analyze these ER visits using the <strong>National Electronic Injury Surveillance System (NEISS)</strong>.</p>
-<p>The project has two parts:</p>
+<p>Millions of Americans go to the ER each year with an injury involving an everyday product: stairs, beds, bicycles, ladders. You will analyze these visits with the <strong>National Electronic Injury Surveillance System (NEISS)</strong>.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -2328,57 +2327,41 @@ vertical-align: -.125em;
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><strong>1. Understand the data</strong></td>
-<td style="text-align: left;">The 2025 file</td>
-<td style="text-align: left;">Learn what a row, a weight and a product mean, and clean the data</td>
+<td style="text-align: left;">2025 file</td>
+<td style="text-align: left;">Learn what a row, a weight and a product mean; clean the data</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>2. Your topic</strong></td>
 <td style="text-align: left;">Your topic, 2019–2025</td>
-<td style="text-align: left;">Build your topic’s data, then wrangling, visualization and a dashboard. A model is optional, for extra credit</td>
+<td style="text-align: left;">Build the data, then wrangling, plots and a dashboard. Optional model for extra credit</td>
 </tr>
 </tbody>
 </table>
-<p>In Part 2, <strong>everyone answers the same questions</strong>, each on their own topic, so everyone gets different results.</p>
-<p>On the final exam day (<strong>Monday, Dec. 14, 12:00pm</strong>), you present your project with Quarto slides.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Before you start
-</div>
-</div>
-<div class="callout-body-container callout-body">
+<p>In Part 2, <strong>everyone answers the same questions</strong>, each on their own topic.</p>
 <ul>
-<li>This is an <strong>individual</strong> project.</li>
-<li>Use <code>set.seed()</code> everywhere you sample or split data, so your results can be reproduced.</li>
+<li><strong>Individual</strong> project.</li>
+<li>Use <code>set.seed()</code> whenever you sample or split data.</li>
+<li>Present with Quarto slides on the final exam day, <strong>Monday, Dec. 14, 12:00pm</strong>.</li>
 </ul>
-</div>
-</div>
 </section>
 <section id="the-data" class="level2">
 <h2 class="anchored" data-anchor-id="the-data">The Data</h2>
 <section id="what-neiss-is" class="level3">
 <h3 class="anchored" data-anchor-id="what-neiss-is">What NEISS is</h3>
-<p>NEISS is run by the U.S. <strong>Consumer Product Safety Commission (CPSC)</strong>. About 100 hospitals with an ER, chosen as a <strong>probability sample</strong> of all U.S. hospitals with an ER, report to NEISS. At each hospital, a coordinator reads the ER records, codes every visit for an injury linked to a consumer product, and writes a short narrative, for example:</p>
+<p>NEISS is run by the <strong>Consumer Product Safety Commission (CPSC)</strong>. In about 100 hospitals, a <strong>probability sample</strong> of all U.S. hospitals with an ER, a coordinator codes every ER visit for an injury involving a consumer product, with a short narrative:</p>
 <blockquote class="blockquote">
-<p>5YOM LAC LIP, FELL JUMPING ON TRAMPOLINE</p>
+<p>5YOM LAC LIP, FELL JUMPING ON TRAMPOLINE <em>(5-year-old male, cut lip)</em></p>
 </blockquote>
-<p>(5-year-old male, laceration of the lip.)</p>
-<p><strong>One row is one ER visit</strong>: one person, on one day. The product is a column that describes what was involved. It is not the unit of the data.</p>
+<p><strong>One row is one ER visit</strong> (one person, on one day). The product is a column describing what was involved, not the unit of the data.</p>
 </section>
 <section id="get-the-data" class="level3">
 <h3 class="anchored" data-anchor-id="get-the-data">Get the data</h3>
 <ul>
-<li><strong>Yearly data files</strong> (<code>.tsv</code>), one per year: <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2019/neiss2019.tsv">2019</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2020/neiss2020.tsv">2020</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2021/neiss2021.tsv">2021</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2022/neiss2022.tsv">2022</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2023/neiss2023.tsv">2023</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2024/neiss2024.tsv">2024</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2025/neiss2025.tsv">2025</a>.</li>
-<li><strong>Lookup files</strong> (code → label), ready to join to the data: <a href="https://bryantstats.github.io/math421/data/neiss/sex.csv">sex</a>, <a href="https://bryantstats.github.io/math421/data/neiss/disposition.csv">disposition</a>, <a href="https://bryantstats.github.io/math421/data/neiss/location.csv">location</a>, <a href="https://bryantstats.github.io/math421/data/neiss/body_part.csv">body part</a>, <a href="https://bryantstats.github.io/math421/data/neiss/diagnosis.csv">diagnosis</a> and <a href="https://bryantstats.github.io/math421/data/neiss/products.csv">products</a>. See Question 3.</li>
-<li><strong>Coding manual:</strong> <a href="https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf">January 2025 NEISS Coding Manual</a>. This is your main reference for every code.</li>
-<li><strong>Data dictionary:</strong> <a href="https://www.cpsc.gov/s3fs-public/DataDictionary042022.xlsx">Excel file</a></li>
-<li><strong>Official estimates:</strong> <a href="https://www.cpsc.gov/cgibin/NEISSQuery/home.aspx">NEISS Query Builder</a>. Use it to check your numbers.</li>
-<li><strong>How estimates work:</strong> <a href="https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data/Explanation-Of-NEISS-Estimates-Obtained-Through-The-CPSC-Website">Explanation of NEISS Estimates</a></li>
+<li><strong>Yearly files</strong> (<code>.tsv</code>): <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2019/neiss2019.tsv">2019</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2020/neiss2020.tsv">2020</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2021/neiss2021.tsv">2021</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2022/neiss2022.tsv">2022</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2023/neiss2023.tsv">2023</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2024/neiss2024.tsv">2024</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2025/neiss2025.tsv">2025</a>. All have the same 25 columns. We start at 2019, when CPSC changed several variables (including a longer narrative).</li>
+<li><strong>Lookup files</strong> (code → label): <a href="https://bryantstats.github.io/math421/data/neiss/sex.csv">sex</a>, <a href="https://bryantstats.github.io/math421/data/neiss/disposition.csv">disposition</a>, <a href="https://bryantstats.github.io/math421/data/neiss/location.csv">location</a>, <a href="https://bryantstats.github.io/math421/data/neiss/body_part.csv">body part</a>, <a href="https://bryantstats.github.io/math421/data/neiss/diagnosis.csv">diagnosis</a>, <a href="https://bryantstats.github.io/math421/data/neiss/products.csv">products</a>. See Question 3.</li>
+<li><strong><a href="https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf">Coding manual</a></strong> (January 2025): your main reference for every code.</li>
+<li><a href="https://www.cpsc.gov/s3fs-public/DataDictionary042022.xlsx">Data dictionary</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/home.aspx">NEISS Query Builder</a> (official estimates, to check your numbers), <a href="https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data/Explanation-Of-NEISS-Estimates-Obtained-Through-The-CPSC-Website">how estimates work</a>.</li>
 </ul>
-<p>Size of the files:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 12%">
@@ -2425,15 +2408,13 @@ vertical-align: -.125em;
 </tr>
 </tbody>
 </table>
-<p>All files have the same 25 columns. We start at 2019 because CPSC changed several variables that year, including a longer narrative.</p>
-<p>A way to read one file, after downloading <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2025/neiss2025.tsv"><code>neiss2025.tsv</code></a> to your project folder:</p>
+<p>Read a file you downloaded to your project folder:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Read all columns as text first: most columns are codes, not numbers.</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># The column names in the CPSC files are wrapped in quotes, so remove them.</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read_tsv</span>(<span class="st">&quot;neiss2025.tsv&quot;</span>, <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">.default =</span> <span class="st">&quot;c&quot;</span>), <span class="at">quote =</span> <span class="st">&quot;&quot;</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename_with</span>(<span class="sc">~</span> <span class="fu">str_remove_all</span>(.x, <span class="st">&#39;&quot;&#39;</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Weight =</span> <span class="fu">as.numeric</span>(Weight))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Read all columns as text (most are codes), and remove the quotes around the column names.</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read_tsv</span>(<span class="st">&quot;neiss2025.tsv&quot;</span>, <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">.default =</span> <span class="st">&quot;c&quot;</span>), <span class="at">quote =</span> <span class="st">&quot;&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename_with</span>(<span class="sc">~</span> <span class="fu">str_remove_all</span>(.x, <span class="st">&#39;&quot;&#39;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Weight =</span> <span class="fu">as.numeric</span>(Weight))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="the-main-columns" class="level3">
 <h3 class="anchored" data-anchor-id="the-main-columns">The main columns</h3>
@@ -2458,13 +2439,13 @@ vertical-align: -.125em;
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>Treatment_Date</code></td>
-<td style="text-align: left;">Date of the ER visit</td>
+<td style="text-align: left;">Date of the visit</td>
 <td style="text-align: left;">Text: convert with <code>mdy()</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>Age</code></td>
 <td style="text-align: left;">Age in years</td>
-<td style="text-align: left;"><strong>201–223 mean months</strong> (215 = 15 months old)</td>
+<td style="text-align: left;"><strong>201–223 are months</strong> (215 = 15 months)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>Sex</code>, <code>Race</code>, <code>Hispanic</code></td>
@@ -2473,47 +2454,47 @@ vertical-align: -.125em;
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>Body_Part</code>, <code>Diagnosis</code></td>
-<td style="text-align: left;">Injured body part and type of injury, coded</td>
+<td style="text-align: left;">Body part and type of injury</td>
 <td style="text-align: left;">e.g. <code>Diagnosis</code> 57 = Fracture</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>Body_Part_2</code>, <code>Diagnosis_2</code></td>
-<td style="text-align: left;">A second injury, if any</td>
+<td style="text-align: left;">Second injury</td>
 <td style="text-align: left;">Mostly empty</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>Disposition</code></td>
 <td style="text-align: left;">What happened to the patient</td>
-<td style="text-align: left;">1 treated and released, 2 transferred, 4 admitted, 5 held for observation, 6 left without being seen, 8 died, 9 not recorded</td>
+<td style="text-align: left;">1 released, 2 transferred, 4 admitted, 5 observation, 6 left without being seen, 8 died, 9 not recorded</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>Location</code></td>
-<td style="text-align: left;">Where the injury happened</td>
-<td style="text-align: left;">0 (not recorded) is very common</td>
+<td style="text-align: left;">Where it happened</td>
+<td style="text-align: left;">Often 0 (not recorded)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>Fire_Involvement</code>, <code>Alcohol</code>, <code>Drug</code></td>
-<td style="text-align: left;">Involvement of fire, alcohol, drugs</td>
-<td style="text-align: left;">Read the manual for the codes</td>
+<td style="text-align: left;">Fire, alcohol, drugs</td>
+<td style="text-align: left;">See the manual</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>Product_1</code>, <code>Product_2</code>, <code>Product_3</code></td>
-<td style="text-align: left;">Up to 3 products involved</td>
-<td style="text-align: left;">A product can be in <strong>any</strong> of the three. An empty slot is <code>0</code></td>
+<td style="text-align: left;">Up to 3 products</td>
+<td style="text-align: left;">Your product can be in <strong>any</strong> of the three. Empty = <code>0</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>Narrative_1</code></td>
-<td style="text-align: left;">Short description of what happened</td>
+<td style="text-align: left;">What happened</td>
 <td style="text-align: left;">Abbreviations and typos</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>Stratum</code>, <code>PSU</code></td>
-<td style="text-align: left;">Hospital size group and hospital ID</td>
-<td style="text-align: left;">Part of the sampling design</td>
+<td style="text-align: left;">Hospital size group, hospital ID</td>
+<td style="text-align: left;">Sampling design</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>Weight</code></td>
-<td style="text-align: left;">How many U.S. ER visits this case represents</td>
+<td style="text-align: left;">U.S. ER visits this case represents</td>
 <td style="text-align: left;"><strong>The most important column</strong></td>
 </tr>
 </tbody>
@@ -2531,9 +2512,11 @@ Important
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>1. Rows are not U.S. injuries.</strong> NEISS is a sample, and hospitals are not sampled equally. Each case has a <code>Weight</code>: the number of U.S. ER visits it represents. The <strong>national estimate</strong> of a group is <code>sum(Weight)</code>, not the number of rows. CPSC warns that raw case counts “should not be used for comparative purposes.” Use estimates for every comparison in this project.</p>
-<p><strong>2. “Associated with” does not mean “caused by.”</strong> A patient who falls down the stairs and hits the floor is counted for stairs <em>and</em> for floors. Neither caused the injury; both were involved.</p>
-<p><strong>3. NEISS counts ER visits, not risk.</strong> If bicycles have more injuries than unicycles, it does not make bicycles more dangerous: far more people ride them. Avoid words like “dangerous” and “risky” unless you have exposure data.</p>
+<ol type="1">
+<li><strong>Rows are not U.S. injuries.</strong> Hospitals are not sampled equally, so each case has a <code>Weight</code>. Use the <strong>national estimate</strong>, <code>sum(Weight)</code>, for every comparison, not the number of rows: CPSC warns that raw counts “should not be used for comparative purposes.”</li>
+<li><strong>“Associated with” is not “caused by.”</strong> A fall down the stairs onto the floor counts for stairs <em>and</em> floors.</li>
+<li><strong>NEISS counts ER visits, not risk.</strong> More bicycle than unicycle injuries does not make bicycles more dangerous: more people ride them. Avoid “dangerous” or “risky” without exposure data.</li>
+</ol>
 </div>
 </div>
 <p>The narratives are de-identified. Do not try to identify any patient or hospital.</p>
@@ -2541,27 +2524,27 @@ Important
 </section>
 <section id="part-1-understand-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="part-1-understand-the-data">Part 1: Understand the Data</h2>
-<p>Use the <strong>2025</strong> file only. Read it with the code in <em>Get the data</em>.</p>
+<p>Use the <strong>2025</strong> file only.</p>
 <section id="question-1" class="level3">
 <h3 class="anchored" data-anchor-id="question-1">Question 1</h3>
-<p><strong>Dates.</strong> Convert <code>Treatment_Date</code> to a date, and create the variables <code>month</code> and <code>weekday</code>.</p>
+<p><strong>Dates.</strong> Convert <code>Treatment_Date</code> to a date, and create <code>month</code> and <code>weekday</code>.</p>
 <p><em>Hint:</em> <code>mutate(date = mdy(Treatment_Date), month = month(date, label = TRUE), weekday = wday(date, label = TRUE))</code> (package <code>lubridate</code>).</p>
-<p>Then remove the broken rows, which have no date or no weight (a line break inside a narrative can split one ER visit into two broken rows):</p>
+<p>Then remove the broken rows (no date or no weight; a line break in a narrative can split a visit into two rows):</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(date), <span class="sc">!</span><span class="fu">is.na</span>(Weight))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="question-2" class="level3">
 <h3 class="anchored" data-anchor-id="question-2">Question 2</h3>
-<p><strong>Age.</strong> Create a variable <code>age</code> in years, using the <a href="https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf">coding manual</a>: ages above 200 are months (215 = 15 months old). <code>Age = 0</code> means “age not recorded” (45 cases in 2025): make it <code>NA</code>.</p>
-<p><em>Hint:</em> First <code>Age = as.numeric(Age)</code>. Then <code>case_when()</code> with three cases: <code>Age == 0 ~ NA</code>, <code>Age &gt; 200 ~ (Age - 200) / 12</code>, and <code>TRUE ~ Age</code>.</p>
-<p>Then create the age groups with this code:</p>
+<p><strong>Age.</strong> Create <code>age</code> in years: ages above 200 are months (215 = 15 months), and <code>Age = 0</code> means “not recorded” (45 cases): make it <code>NA</code>.</p>
+<p><em>Hint:</em> <code>Age = as.numeric(Age)</code>, then <code>case_when(Age == 0 ~ NA, Age &gt; 200 ~ (Age - 200) / 12, TRUE ~ Age)</code>.</p>
+<p>Then create the age groups:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">age_group =</span> <span class="fu">cut</span>(age, <span class="at">breaks =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, <span class="dv">4</span>, <span class="dv">14</span>, <span class="dv">24</span>, <span class="dv">44</span>, <span class="dv">64</span>, <span class="cn">Inf</span>),</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>                         <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;0-4&quot;</span>, <span class="st">&quot;5-14&quot;</span>, <span class="st">&quot;15-24&quot;</span>, <span class="st">&quot;25-44&quot;</span>, <span class="st">&quot;45-64&quot;</span>, <span class="st">&quot;65+&quot;</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="question-3" class="level3">
 <h3 class="anchored" data-anchor-id="question-3">Question 3</h3>
-<p><strong>Labels.</strong> The data stores codes, not words: <code>Body_Part = 75</code> means <em>Head</em>, and <code>Disposition = 4</code> means <em>Admitted</em>. A table or a plot of codes is hard to read (what is body part 75?), so you need a column with the meaning of each code. The meanings are not in the data file: they are in separate lookup files (see <em>Get the data</em>), one small table per variable. <strong>Joining</strong> brings the two together: for each row of the data, <code>left_join()</code> finds its code in the lookup table and adds the label in a new column. You could write the labels yourself with <code>case_when()</code>, but <code>Body_Part</code> alone has 26 codes, and <code>left_join()</code> does all of them in one line.</p>
-<p>Join the labels of <code>Body_Part</code>, <code>Sex</code>, <code>Diagnosis</code>, <code>Disposition</code> and <code>Location</code> with <code>left_join()</code>.</p>
+<p><strong>Labels.</strong> The data stores codes (<code>Body_Part = 75</code> is <em>Head</em>), which make unreadable tables and plots. The labels are in the lookup files. <code>left_join()</code> adds them in one line, instead of writing 26 cases of <code>case_when()</code> for <code>Body_Part</code> alone.</p>
+<p>Join the labels of <code>Body_Part</code>, <code>Sex</code>, <code>Diagnosis</code>, <code>Disposition</code> and <code>Location</code>.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2572,38 +2555,7 @@ Important
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A lookup file is a small table with a code column and a label column:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Body_Part</th>
-<th style="text-align: left;">body_part</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">75</td>
-<td style="text-align: left;">Head</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">76</td>
-<td style="text-align: left;">Face</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">82</td>
-<td style="text-align: left;">Hand</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">87</td>
-<td style="text-align: left;">Not recorded</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">…</td>
-<td style="text-align: left;">…</td>
-</tr>
-</tbody>
-</table>
-<p><code>left_join()</code> finds each row’s code in the lookup table and adds the label next to it. <strong>Every row of your data is kept</strong> (the data is the “left” table). A code that is not in the lookup table gets <code>NA</code>.</p>
+<p>For each row, <code>left_join()</code> finds its code in the lookup table and adds the label. <strong>Every row of your data is kept</strong>; a code missing from the lookup table gets <code>NA</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">&quot;https://bryantstats.github.io/math421/data/neiss/&quot;</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>body_lab <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">paste0</span>(url, <span class="st">&quot;body_part.csv&quot;</span>), <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">.default =</span> <span class="st">&quot;c&quot;</span>))</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2642,28 +2594,24 @@ Important
 </tr>
 </tbody>
 </table>
-<p>The column names must match: <code>Body_Part</code> in the data and in the lookup file. The new column <code>body_part</code> (lower case) holds the label.</p>
-<p>Read the lookup files with <code>col_types = cols(.default = &quot;c&quot;)</code>, like the data, so that the codes are text on both sides. A join cannot match text with numbers.</p>
+<ul>
+<li>The code column has the same name in both tables (<code>Body_Part</code>); the label is the new lower-case column (<code>body_part</code>).</li>
+<li>Read the lookup files as text (<code>cols(.default = &quot;c&quot;)</code>), like the data: a join cannot match text with numbers.</li>
+</ul>
 </div>
 </div>
-<p><em>Hint:</em> Do the same as for <code>Body_Part</code> with <a href="https://bryantstats.github.io/math421/data/neiss/sex.csv"><code>sex.csv</code></a>, <a href="https://bryantstats.github.io/math421/data/neiss/diagnosis.csv"><code>diagnosis.csv</code></a>, <a href="https://bryantstats.github.io/math421/data/neiss/disposition.csv"><code>disposition.csv</code></a> and <a href="https://bryantstats.github.io/math421/data/neiss/location.csv"><code>location.csv</code></a>. Check that <code>nrow(df)</code> does not change.</p>
+<p><em>Hint:</em> Do the same with <a href="https://bryantstats.github.io/math421/data/neiss/sex.csv"><code>sex.csv</code></a>, <a href="https://bryantstats.github.io/math421/data/neiss/diagnosis.csv"><code>diagnosis.csv</code></a>, <a href="https://bryantstats.github.io/math421/data/neiss/disposition.csv"><code>disposition.csv</code></a> and <a href="https://bryantstats.github.io/math421/data/neiss/location.csv"><code>location.csv</code></a>. <code>nrow(df)</code> should not change.</p>
 </section>
 <section id="question-4" class="level3">
 <h3 class="anchored" data-anchor-id="question-4">Question 4</h3>
-<p><strong>Hidden missing values.</strong> In NEISS, a missing value is usually not <code>NA</code> but a normal-looking code. These are the codes for “not recorded” (from the <a href="https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf">coding manual</a>):</p>
+<p><strong>Hidden missing values.</strong> In NEISS, “not recorded” is a normal-looking code, not <code>NA</code> (<a href="https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf">coding manual</a>):</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Variable</th>
 <th style="text-align: left;">Code</th>
-<th style="text-align: left;">Label after the join (Question 3)</th>
-<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">Label after the join</th>
+<th style="text-align: left;">Not recorded</th>
 </tr>
 </thead>
 <tbody>
@@ -2671,37 +2619,37 @@ Important
 <td style="text-align: left;"><code>Sex</code></td>
 <td style="text-align: left;">0</td>
 <td style="text-align: left;">Not recorded</td>
-<td style="text-align: left;">Sex not recorded</td>
+<td style="text-align: left;">Sex</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>Race</code></td>
 <td style="text-align: left;">0</td>
 <td style="text-align: left;">(no lookup file)</td>
-<td style="text-align: left;">Race not stated in the ER record</td>
+<td style="text-align: left;">Race</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>Location</code></td>
 <td style="text-align: left;">0</td>
 <td style="text-align: left;">Not recorded</td>
-<td style="text-align: left;">Place of the injury not recorded</td>
+<td style="text-align: left;">Place of the injury</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>Disposition</code></td>
 <td style="text-align: left;">9</td>
 <td style="text-align: left;">Not recorded</td>
-<td style="text-align: left;">What happened to the patient not recorded</td>
+<td style="text-align: left;">What happened to the patient</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>Body_Part</code></td>
 <td style="text-align: left;">87</td>
 <td style="text-align: left;">Not recorded</td>
-<td style="text-align: left;">Body part not recorded</td>
+<td style="text-align: left;">Body part</td>
 </tr>
 </tbody>
 </table>
-<p>Be careful: a <code>0</code> is not always missing. <code>Body_Part = 0</code> means <strong>Internal</strong> (internal organs), and <code>Product_2 = 0</code> means “no second product”.</p>
-<p>Change all of these “not recorded” values to <code>NA</code>.</p>
-<p><em>Hint:</em> Use <code>na_if()</code>:</p>
+<p>But not every <code>0</code> is missing: <code>Body_Part = 0</code> is <strong>Internal</strong> (organs), and <code>Product_2 = 0</code> means no second product.</p>
+<p>Change these “not recorded” values to <code>NA</code>.</p>
+<p><em>Hint:</em></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sex         =</span> <span class="fu">na_if</span>(sex, <span class="st">&quot;Not recorded&quot;</span>),</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">Race        =</span> <span class="fu">na_if</span>(Race, <span class="st">&quot;0&quot;</span>),</span>
@@ -2711,7 +2659,7 @@ Important
 </section>
 <section id="question-5" class="level3">
 <h3 class="anchored" data-anchor-id="question-5">Question 5</h3>
-<p><strong>Weights.</strong> NEISS is a sample of about 100 hospitals, so one row is not one U.S. ER visit. Each case has a <code>Weight</code>: the number of U.S. ER visits it represents. A case with <code>Weight = 105</code> stands for about 105 ER visits in the U.S. The <strong>national estimate</strong> of a group is the sum of its weights, <code>sum(Weight)</code>, not its number of rows. Weights differ between hospitals: a case from a small hospital (<code>Stratum</code> S) has a weight of about 105, and a case from a children’s hospital (<code>Stratum</code> C) about 7.</p>
+<p><strong>Weights.</strong> A case with <code>Weight = 105</code> stands for about 105 U.S. ER visits. Weights depend on the hospital: about 105 for a small hospital (<code>Stratum</code> S), about 7 for a children’s hospital (<code>Stratum</code> C).</p>
 <p>Compute the national estimate of all ER visits in 2025.</p>
 <p><em>Hint:</em> <code>sum(df$Weight)</code>.</p>
 </section>
@@ -2722,13 +2670,13 @@ Important
 </section>
 <section id="question-7" class="level3">
 <h3 class="anchored" data-anchor-id="question-7">Question 7</h3>
-<p><strong>Products per visit.</strong> A visit can involve up to 3 products, in <code>Product_1</code>, <code>Product_2</code> and <code>Product_3</code>. An empty slot is the code <code>0</code>, not <code>NA</code>. What percentage of visits have 1, 2 and 3 products?</p>
-<p><em>Hint:</em> <code>(Product_1 != &quot;0&quot;)</code> is <code>TRUE</code> or <code>FALSE</code>, and R counts <code>TRUE</code> as 1, so <code>n_products = (Product_1 != &quot;0&quot;) + (Product_2 != &quot;0&quot;) + (Product_3 != &quot;0&quot;)</code>. Then <code>count(n_products) %&gt;% mutate(percent = 100 * n / sum(n))</code>.</p>
+<p><strong>Products per visit.</strong> What percentage of visits have 1, 2 and 3 products? (An empty slot is <code>0</code>, not <code>NA</code>.)</p>
+<p><em>Hint:</em> R counts <code>TRUE</code> as 1, so <code>n_products = (Product_1 != &quot;0&quot;) + (Product_2 != &quot;0&quot;) + (Product_3 != &quot;0&quot;)</code>. Then <code>count(n_products) %&gt;% mutate(percent = 100 * n / sum(n))</code>.</p>
 </section>
 </section>
 <section id="part-2-your-topic" class="level2">
 <h2 class="anchored" data-anchor-id="part-2-your-topic">Part 2: Your Topic</h2>
-<p>In Part 2 you build the data for <strong>one topic</strong>, and then answer the same questions as everyone else, on your topic.</p>
+<p>Build the data for <strong>one topic</strong>, then answer the same questions as everyone else.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2739,38 +2687,38 @@ Important
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The code examples in Part 2 use <strong>ladders</strong>: stepladders (code 618), extension or straight ladders (4077), and other ladders (4078). Replace the ladder codes with your own. For 2.5, see the ladder example: the <a href="final/ladder_example/ladder_dashboard.html">dashboard</a>, its <a href="final/ladder_example/ladder_dashboard.qmd">code</a>, and its data, <a href="final/ladder_example/data/ladders.rds"><code>ladders.rds</code></a> and <a href="final/ladder_example/data/products.csv"><code>products.csv</code></a>.</p>
-<p>Ladders is the example, so it cannot be chosen as a topic.</p>
+<p>The code examples use <strong>ladders</strong>: stepladders (618), extension or straight ladders (4077) and other ladders (4078). Replace these codes with yours. Example <a href="final/ladder_example/ladder_dashboard.html">dashboard</a>, its <a href="final/ladder_example/ladder_dashboard.qmd">code</a> and data (<a href="final/ladder_example/data/ladders.rds"><code>ladders.rds</code></a>, <a href="final/ladder_example/data/products.csv"><code>products.csv</code></a>).</p>
+<p>Ladders cannot be chosen as a topic.</p>
 </div>
 </div>
 <section id="choose-your-topic" class="level3">
 <h3 class="anchored" data-anchor-id="choose-your-topic">2.1 Choose Your Topic</h3>
 <p>Your topic can be:</p>
 <ol type="1">
-<li><strong>A product or sport</strong>, for example skateboards, basketball or lawn mowers. NEISS products are much broader than things you buy: stairs, floors, bathtubs and doors are “products” too.</li>
-<li><strong>A type of injury across all products</strong>, for example concussions among teenagers, or finger injuries. Harder, but often more interesting.</li>
+<li><strong>A product or sport</strong>, e.g. skateboards, basketball, lawn mowers. Stairs, floors, bathtubs and doors are “products” too.</li>
+<li><strong>A type of injury across all products</strong>, e.g. concussions among teenagers, finger injuries. Harder, but often more interesting.</li>
 </ol>
 <p><strong>Rules</strong></p>
 <ul>
-<li>Use the years <strong>2019 to 2025</strong>.</li>
-<li>Your topic must have at least <strong>200 cases</strong> where the patient was admitted, transferred or held for observation (<code>Disposition</code> 2, 4 or 5) in 2019–2025, so that the admission results (and the optional model) are possible.</li>
-<li>Broad topics such as stairs, floors or beds need a sharper focus, for example <em>stairs among people 65 and older</em>.</li>
-<li>Some activities have no code of their own (pickleball, for example, is coded under a broader ball-sports code). If your topic is one of them, find the cases in the narrative, and read some of them to check that they really are about your topic:</li>
+<li>Years <strong>2019 to 2025</strong>.</li>
+<li>At least <strong>200 cases</strong> admitted, transferred or held for observation (<code>Disposition</code> 2, 4 or 5), for the admission results and the optional model.</li>
+<li>Narrow broad topics (stairs, floors, beds), e.g. <em>stairs among people 65 and older</em>.</li>
+<li>Some activities have no code (pickleball is under a broader ball-sports code). Search the narrative instead, and read some cases to check them:</li>
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">filter</span>(<span class="fu">str_detect</span>(Narrative_1, <span class="st">&quot;PICKLEBALL&quot;</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Some ideas:</strong> basketball, football, soccer, baseball or softball, hockey, cheerleading, golf, horseback riding, bicycles, skateboards, e-scooters, ATVs, golf carts, lawn mowers, knives, swimming pools, bathtubs or showers, cribs and other nursery products, playground equipment, sleds, fireworks, pickleball, trampolines. Check the number of admitted cases before you sign up: some of these may be too small.</p>
+<p><strong>Ideas:</strong> basketball, football, soccer, baseball or softball, hockey, cheerleading, golf, horseback riding, bicycles, skateboards, e-scooters, ATVs, golf carts, lawn mowers, knives, swimming pools, bathtubs or showers, nursery products, playground equipment, sleds, fireworks, pickleball, trampolines. Some may have too few admitted cases: check first.</p>
 </section>
 <section id="get-your-topics-data" class="level3">
 <h3 class="anchored" data-anchor-id="get-your-topics-data">2.2 Get Your Topic’s Data</h3>
 <section id="question-8" class="level4">
 <h4 class="anchored" data-anchor-id="question-8">Question 8</h4>
-<p><strong>Find your codes.</strong> Look up your product codes in <a href="https://bryantstats.github.io/math421/data/neiss/products.csv"><code>products.csv</code></a> or in the <a href="https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf">coding manual</a>. For ladders:</p>
+<p><strong>Find your codes</strong> in <a href="https://bryantstats.github.io/math421/data/neiss/products.csv"><code>products.csv</code></a> or the <a href="https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf">coding manual</a>. For ladders:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>products <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="fu">str_detect</span>(product, <span class="st">&quot;ladder|Ladder&quot;</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This finds stepladders (618), extension or straight ladders (4077), and other ladders (4078). It also finds fire escape devices (711), whose name says “excluding ladders”: read the list, and keep only the codes that are really your topic.</p>
+<p>This also finds 711, fire escape devices “excluding ladders”: keep only the codes that are really your topic.</p>
 </section>
 <section id="question-9" class="level4">
 <h4 class="anchored" data-anchor-id="question-9">Question 9</h4>
-<p><strong>Filter each year, and combine.</strong> Read each year from 2019 to 2025 (<a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2019/neiss2019.tsv">2019</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2020/neiss2020.tsv">2020</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2021/neiss2021.tsv">2021</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2022/neiss2022.tsv">2022</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2023/neiss2023.tsv">2023</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2024/neiss2024.tsv">2024</a>, <a href="https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2025/neiss2025.tsv">2025</a>), and keep only the visits of your topic, in <strong>any</strong> of the three product columns. Then stack the years with <code>bind_rows()</code>:</p>
+<p><strong>Filter each year, and combine.</strong> For each year from 2019 to 2025 (<a href="#get-the-data">Get the data</a>), keep the visits with your codes in <strong>any</strong> product column, then stack the years with <code>bind_rows()</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>codes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;618&quot;</span>, <span class="st">&quot;4077&quot;</span>, <span class="st">&quot;4078&quot;</span>)   <span class="co"># ladders: replace with your codes, as text</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>d19 <span class="ot">&lt;-</span> <span class="fu">read_tsv</span>(<span class="st">&quot;neiss2019.tsv&quot;</span>, <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">.default =</span> <span class="st">&quot;c&quot;</span>), <span class="at">quote =</span> <span class="st">&quot;&quot;</span>) <span class="sc">%&gt;%</span></span>
@@ -2778,13 +2726,12 @@ Important
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Product_1 <span class="sc">%in%</span> codes <span class="sc">|</span> Product_2 <span class="sc">%in%</span> codes <span class="sc">|</span> Product_3 <span class="sc">%in%</span> codes)</span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co"># ... the same for 2020 to 2025: d20, d21, d22, d23, d24, d25</span></span>
 <span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>topic <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(d19, d20, d21, d22, d23, d24, d25)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>bind_rows()</code> works because every year has the same 25 columns, all read as text.</p>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>topic <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(d19, d20, d21, d22, d23, d24, d25)   <span class="co"># works: same 25 text columns every year</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="question-10" class="level4">
 <h4 class="anchored" data-anchor-id="question-10">Question 10</h4>
-<p><strong>Clean your data.</strong> Use your code from Part 1 on <code>topic</code>: <code>Weight</code> as a number, dates and the broken rows, <code>age</code> and <code>age_group</code>, the labels, and the missing values (<code>NA</code>).</p>
-<p>Then add <code>year</code> and the target <code>admitted</code> (<code>yes</code> when <code>Disposition</code> is 2, 4 or 5: transferred, admitted, held for observation; <code>no</code> when it is 1; <code>NA</code> otherwise):</p>
+<p><strong>Clean your data</strong> with your Part 1 code: <code>Weight</code> as a number, dates and broken rows, <code>age</code> and <code>age_group</code>, labels, and missing values.</p>
+<p>Then add <code>year</code> and the target <code>admitted</code> (<code>yes</code> for <code>Disposition</code> 2, 4, 5; <code>no</code> for 1; <code>NA</code> otherwise):</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>topic <span class="ot">&lt;-</span> topic <span class="sc">%&gt;%</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">year     =</span> <span class="fu">year</span>(date),</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">admitted =</span> <span class="fu">case_when</span>(Disposition <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;2&quot;</span>, <span class="st">&quot;4&quot;</span>, <span class="st">&quot;5&quot;</span>) <span class="sc">~</span> <span class="st">&quot;yes&quot;</span>,</span>
@@ -2792,12 +2739,12 @@ Important
 </section>
 <section id="question-11" class="level4">
 <h4 class="anchored" data-anchor-id="question-11">Question 11</h4>
-<p><strong>Check.</strong> How many admitted cases does your topic have? It must have at least 200.</p>
+<p><strong>Check.</strong> How many admitted cases does your topic have? (At least 200.)</p>
 <p><em>Hint:</em> <code>sum(topic$admitted == &quot;yes&quot;, na.rm = TRUE)</code>.</p>
 </section>
 <section id="question-12" class="level4">
 <h4 class="anchored" data-anchor-id="question-12">Question 12</h4>
-<p><strong>Save your data</strong> with <code>write_rds(topic, &quot;topic.rds&quot;)</code>. From now on, read only this file. You do not need the large files any more.</p>
+<p><strong>Save</strong> with <code>write_rds(topic, &quot;topic.rds&quot;)</code>. From now on, read only this file, not the large ones.</p>
 </section>
 </section>
 <section id="data-wrangling-and-calculation" class="level3">
@@ -2810,76 +2757,75 @@ Important
 </section>
 <section id="question-14" class="level4">
 <h4 class="anchored" data-anchor-id="question-14">Question 14</h4>
-<p><strong>Who is hurt.</strong> What percentage of the estimated ER visits are male, and what percentage female?</p>
+<p><strong>Who is hurt.</strong> What percentage of the estimated ER visits are male and female?</p>
 <p><em>Hint:</em> <code>group_by(sex) %&gt;% summarise(estimate = sum(Weight)) %&gt;% mutate(percent = 100 * estimate / sum(estimate))</code>.</p>
 </section>
 <section id="question-15" class="level4">
 <h4 class="anchored" data-anchor-id="question-15">Question 15</h4>
-<p><strong>Injuries.</strong> What are the 5 most common diagnoses, as a percentage of the estimated ER visits?</p>
-<p><em>Hint:</em> The same pattern as Question 14, with <code>diagnosis</code>, then <code>slice_max(estimate, n = 5)</code>.</p>
+<p><strong>Injuries.</strong> What are the 5 most common diagnoses (% of estimated visits)?</p>
+<p><em>Hint:</em> As in Question 14, with <code>diagnosis</code>, then <code>slice_max(estimate, n = 5)</code>.</p>
 </section>
 <section id="question-16" class="level4">
 <h4 class="anchored" data-anchor-id="question-16">Question 16</h4>
-<p><strong>Place.</strong> What percentage of the visits happen at each location (home, sports place, school, …)?</p>
-<p><em>Hint:</em> The same pattern with <code>location</code>. Keep the <code>NA</code> row (location not recorded) in the table: it is part of the answer.</p>
+<p><strong>Place.</strong> What percentage of visits happen at each location?</p>
+<p><em>Hint:</em> As in Question 14, with <code>location</code>. Keep the <code>NA</code> row (not recorded): it is part of the answer.</p>
 </section>
 <section id="question-17" class="level4">
 <h4 class="anchored" data-anchor-id="question-17">Question 17</h4>
 <p><strong>Time.</strong> Which month has the most estimated ER visits, on average per year?</p>
-<p><em>Hint:</em> Your data has 7 years, so the average per year of a month is <code>sum(Weight) / 7</code>.</p>
+<p><em>Hint:</em> 7 years, so the average per year is <code>sum(Weight) / 7</code>.</p>
 </section>
 <section id="question-18" class="level4">
 <h4 class="anchored" data-anchor-id="question-18">Question 18</h4>
 <p><strong>Admission.</strong> What percentage of your topic’s ER visits end in admission?</p>
-<p><em>Hint:</em> Keep the cases with an answer, <code>filter(!is.na(admitted))</code>. The admission percentage is <code>100 * sum(Weight[admitted == &quot;yes&quot;]) / sum(Weight)</code>.</p>
+<p><em>Hint:</em> <code>filter(!is.na(admitted))</code>, then <code>100 * sum(Weight[admitted == &quot;yes&quot;]) / sum(Weight)</code>.</p>
 </section>
 <section id="question-19" class="level4">
 <h4 class="anchored" data-anchor-id="question-19">Question 19</h4>
-<p>Write a paragraph to summarize your findings.</p>
+<p>Write a paragraph summarizing your findings.</p>
 </section>
 </section>
 <section id="visualization" class="level3">
 <h3 class="anchored" data-anchor-id="visualization">2.4 Visualization</h3>
-<p>All plots need a title, axis labels and a caption. Plot <strong>national estimates</strong>, not counts of rows. Write “estimated ER visits”, not “injuries”, in your labels. <strong>Title each plot with its finding</strong>, for example <em>“Children 3 to 5 have the highest share of fractures”</em>, not <em>“Fractures by age”</em>.</p>
+<p>Every plot needs a title, axis labels and a caption. Plot <strong>national estimates</strong>, and say “estimated ER visits”, not “injuries”. <strong>Title each plot with its finding</strong>: <em>“Children 3 to 5 have the highest share of fractures”</em>, not <em>“Fractures by age”</em>.</p>
 <section id="question-20" class="level4">
 <h4 class="anchored" data-anchor-id="question-20">Question 20</h4>
-<p><strong>Trend:</strong> plot the estimated ER visits per year, 2019–2025.</p>
+<p><strong>Trend:</strong> estimated ER visits per year, 2019–2025.</p>
 <p><em>Hint:</em> <code>group_by(year) %&gt;% summarise(estimate = sum(Weight))</code>, then <code>geom_line()</code> and <code>geom_point()</code>.</p>
 </section>
 <section id="question-21" class="level4">
 <h4 class="anchored" data-anchor-id="question-21">Question 21</h4>
-<p><strong>Season:</strong> plot the average estimated ER visits per month.</p>
+<p><strong>Season:</strong> average estimated ER visits per month.</p>
 <p><em>Hint:</em> <code>sum(Weight) / 7</code> by <code>month</code>, then <code>geom_col()</code>.</p>
 </section>
 <section id="question-22" class="level4">
 <h4 class="anchored" data-anchor-id="question-22">Question 22</h4>
-<p><strong>Age:</strong> plot the distribution of age, for males and females. Use <code>geom_histogram(aes(weight = Weight))</code> so that each case counts by its weight.</p>
-<p><em>Hint:</em> Add <code>facet_wrap(~ sex, ncol = 1)</code>, and keep only <code>&quot;Male&quot;</code> and <code>&quot;Female&quot;</code>.</p>
+<p><strong>Age:</strong> age distribution for males and females.</p>
+<p><em>Hint:</em> <code>geom_histogram(aes(weight = Weight))</code> (so each case counts by its weight) and <code>facet_wrap(~ sex, ncol = 1)</code>, keeping only <code>&quot;Male&quot;</code> and <code>&quot;Female&quot;</code>.</p>
 </section>
 <section id="question-23" class="level4">
 <h4 class="anchored" data-anchor-id="question-23">Question 23</h4>
-<p><strong>Heatmap:</strong> plot age group × body part, as a percentage within each age group.</p>
-<p><em>Hint:</em> Compute <code>estimate</code> by <code>age_group</code> and <code>body_part</code>, then <code>group_by(age_group) %&gt;% mutate(percent = 100 * estimate / sum(estimate))</code>, and plot with <code>geom_tile(aes(fill = percent))</code>.</p>
+<p><strong>Heatmap:</strong> age group × body part, as a percentage within each age group.</p>
+<p><em>Hint:</em> <code>estimate</code> by <code>age_group</code> and <code>body_part</code>, then <code>group_by(age_group) %&gt;% mutate(percent = 100 * estimate / sum(estimate))</code> and <code>geom_tile(aes(fill = percent))</code>.</p>
 </section>
 <section id="question-24" class="level4">
 <h4 class="anchored" data-anchor-id="question-24">Question 24</h4>
-<p><strong>Diagnosis:</strong> plot a filled bar chart (<code>position = &quot;fill&quot;</code>) of the top 5 diagnoses by age group.</p>
-<p><em>Hint:</em> <code>fct_lump_n(diagnosis, 5, w = Weight)</code> keeps the 5 largest diagnoses and groups the rest as “Other”. Then <code>geom_col(position = &quot;fill&quot;)</code>.</p>
+<p><strong>Diagnosis:</strong> top 5 diagnoses by age group, as a filled bar chart.</p>
+<p><em>Hint:</em> <code>fct_lump_n(diagnosis, 5, w = Weight)</code> keeps the 5 largest and groups the rest as “Other”. Then <code>geom_col(position = &quot;fill&quot;)</code>.</p>
 </section>
 <section id="question-25" class="level4">
 <h4 class="anchored" data-anchor-id="question-25">Question 25</h4>
-<p><strong>Admission:</strong> plot the percentage admitted by age group, with bars side by side for males and females.</p>
-<p><em>Hint:</em> Put the formula of Question 18 in <code>summarise()</code> after <code>group_by(age_group, sex)</code>, then <code>geom_col(position = &quot;dodge&quot;)</code>.</p>
+<p><strong>Admission:</strong> percentage admitted by age group, males and females side by side.</p>
+<p><em>Hint:</em> The formula of Question 18 in <code>summarise()</code> after <code>group_by(age_group, sex)</code>, then <code>geom_col(position = &quot;dodge&quot;)</code>.</p>
 </section>
 <section id="question-26" class="level4">
 <h4 class="anchored" data-anchor-id="question-26">Question 26</h4>
-<p><strong>Facets:</strong> plot the location of the injury by sex, with <code>facet_wrap()</code>.</p>
+<p><strong>Facets:</strong> location of the injury by sex.</p>
 <p><em>Hint:</em> <code>group_by(sex, location) %&gt;% summarise(estimate = sum(Weight))</code>, then <code>geom_col()</code> and <code>facet_wrap(~ sex)</code>.</p>
 </section>
 <section id="question-27" class="level4">
 <h4 class="anchored" data-anchor-id="question-27">Question 27</h4>
-<p><strong>Other products:</strong> plot the top 10 other products involved in your topic’s visits.</p>
-<p>Use <code>pivot_longer()</code> to make <code>topic_long</code>, with one row per visit–product pair, without the empty slots and without your own codes.</p>
+<p><strong>Other products:</strong> the top 10 other products in your topic’s visits.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2890,7 +2836,7 @@ Important
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><code>pivot_longer()</code> turns several columns into rows:</p>
+<p>It turns the three product columns into rows: one row per visit–product pair. Other columns (<code>Weight</code>, <code>age</code>, …) are copied to each row. Then drop the empty slots and your own codes:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>topic_long <span class="ot">&lt;-</span> topic <span class="sc">%&gt;%</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">c</span>(Product_1, Product_2, Product_3),</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>               <span class="at">names_to =</span> <span class="st">&quot;slot&quot;</span>, <span class="at">values_to =</span> <span class="st">&quot;Product&quot;</span>) <span class="sc">%&gt;%</span></span>
@@ -2941,33 +2887,33 @@ Important
 </tr>
 </tbody>
 </table>
-<p>All the other columns (<code>Weight</code>, <code>age</code>, …) are copied to each new row. After removing your own codes (the ladder codes here), only the other products are left: 1807, floors. Then join the names with <code>left_join(products, by = &quot;Product&quot;)</code>.</p>
+<p>After the filter, only 1807 (floors) is left. Add the names with <code>left_join(products, by = &quot;Product&quot;)</code>.</p>
 </div>
 </div>
-<p><em>Hint:</em> <code>topic_long %&gt;% group_by(product) %&gt;% summarise(estimate = sum(Weight)) %&gt;% slice_max(estimate, n = 10)</code>, then sort the bars with <code>reorder(product, estimate)</code>.</p>
+<p><em>Hint:</em> <code>topic_long %&gt;% group_by(product) %&gt;% summarise(estimate = sum(Weight)) %&gt;% slice_max(estimate, n = 10)</code>; sort the bars with <code>reorder(product, estimate)</code>.</p>
 </section>
 </section>
 <section id="dashboard" class="level3">
 <h3 class="anchored" data-anchor-id="dashboard">2.5 Dashboard</h3>
 <section id="question-28" class="level4">
 <h4 class="anchored" data-anchor-id="question-28">Question 28</h4>
-<p>Build <strong>one static dashboard</strong> that <strong>summarizes the key ideas</strong> of your data wrangling (2.3) and visualization (2.4), for a reader who will not read your notebook. Build it like the static dashboard of the <a href="final/dashboard_project.html">dashboard project</a>. It must have:</p>
+<p>Build <strong>one static dashboard</strong> summarizing the key ideas of 2.3 and 2.4 for someone who will not read your notebook, like the static dashboard of the <a href="final/dashboard_project.html">dashboard project</a>. It needs:</p>
 <ul>
-<li>a <strong>sidebar</strong> with your 3–5 key findings, as short bullet points</li>
-<li>at least <strong>two pages</strong>, each with a clear theme, for example <em>Overview</em>, <em>Who is hurt</em>, <em>How it happens</em></li>
-<li><strong>3 value boxes</strong> with key numbers: national estimate, number of cases and admission percentage</li>
-<li>at least <strong>4 interactive plots</strong> (<code>ggplotly()</code>), chosen from 2.4, each titled with its finding</li>
-<li>at least <strong>one table</strong> of key calculations from 2.3, for example the top 5 diagnoses</li>
-<li><strong>one number that matches your notebook</strong>. Say which one in your notebook.</li>
+<li>a <strong>sidebar</strong> with 3–5 key findings, as bullets</li>
+<li>at least <strong>two themed pages</strong>, e.g. <em>Overview</em>, <em>Who is hurt</em>, <em>How it happens</em></li>
+<li><strong>3 value boxes</strong>: national estimate, number of cases, admission percentage</li>
+<li>at least <strong>4 interactive plots</strong> from 2.4 (<code>ggplotly()</code>), titled with their finding</li>
+<li>at least <strong>one table</strong> from 2.3, e.g. the top 5 diagnoses</li>
+<li><strong>one number that matches your notebook</strong> (say which in your notebook)</li>
 </ul>
-<p>Do not put everything from your notebook in the dashboard: choose what matters most.</p>
+<p>Choose what matters most; do not include everything.</p>
 <p>Tips:</p>
 <ul>
-<li>Look at the ladder example: the <a href="final/ladder_example/ladder_dashboard.html">dashboard</a>, its <a href="final/ladder_example/ladder_dashboard.qmd">code</a>, and its data, <a href="final/ladder_example/data/ladders.rds"><code>ladders.rds</code></a> and <a href="final/ladder_example/data/products.csv"><code>products.csv</code></a>.</li>
-<li>Start from the static dashboard template: <a href="final/dashboard_templates/q2_static.qmd"><code>q2_static.qmd</code></a> (see it rendered: <a href="final/dashboard_templates/q2_static.html"><code>q2_static.html</code></a>).</li>
-<li>Read your <code>topic.rds</code> file at the top of the dashboard, and put the file in the same folder. Do not use paths like <code>C://Users/...</code>.</li>
-<li>A static dashboard is a single <code>.html</code> file. Render it and publish it on your GitHub page, like your notebook. You do not need Posit Connect Cloud.</li>
-<li>Reuse your plot and table code from 2.3 and 2.4. To make a plot interactive, save it as <code>p</code> and print <code>ggplotly(p)</code>.</li>
+<li>See the ladder example: <a href="final/ladder_example/ladder_dashboard.html">dashboard</a>, <a href="final/ladder_example/ladder_dashboard.qmd">code</a>, data (<a href="final/ladder_example/data/ladders.rds"><code>ladders.rds</code></a>, <a href="final/ladder_example/data/products.csv"><code>products.csv</code></a>).</li>
+<li>Start from the template <a href="final/dashboard_templates/q2_static.qmd"><code>q2_static.qmd</code></a> (<a href="final/dashboard_templates/q2_static.html">rendered</a>).</li>
+<li>Put <code>topic.rds</code> in the dashboard’s folder and read it at the top. No paths like <code>C://Users/...</code>.</li>
+<li>It renders to one <code>.html</code> file: publish it on your GitHub page. No Posit Connect Cloud needed.</li>
+<li>Reuse your code from 2.3 and 2.4. For an interactive plot, save it as <code>p</code> and print <code>ggplotly(p)</code>.</li>
 </ul>
 </section>
 </section>
@@ -2983,30 +2929,30 @@ Important
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>This section is <strong>optional</strong>. It is worth up to <strong>5 extra credit points</strong>, on top of the 100 points of the project.</p>
+<p>Up to <strong>5 extra credit points</strong> on top of the 100.</p>
 </div>
 </div>
-<p>Can we tell which ER visits for your topic end in hospital admission? Everyone builds <strong>one model, a decision tree</strong>, with the same target and the same steps, on their topic’s data.</p>
+<p>Can we predict which of your topic’s ER visits end in admission? Everyone builds the same <strong>decision tree</strong>, on their own data.</p>
 <section id="question-29" class="level4">
 <h4 class="anchored" data-anchor-id="question-29">Question 29</h4>
-<p><strong>Target.</strong> The target is <code>admitted</code>. Keep only the cases where it is <code>yes</code> or <code>no</code>, in <code>model_df</code>. What percentage of the cases are <code>yes</code>?</p>
+<p><strong>Target.</strong> Keep only the cases where <code>admitted</code> is <code>yes</code> or <code>no</code>, as <code>model_df</code>. What percentage are <code>yes</code>?</p>
 <p><em>Hint:</em> <code>model_df &lt;- filter(topic, !is.na(admitted))</code>, then <code>count(admitted) %&gt;% mutate(percent = 100 * n / sum(n))</code>.</p>
 </section>
 <section id="question-30" class="level4">
 <h4 class="anchored" data-anchor-id="question-30">Question 30</h4>
-<p><strong>Inputs.</strong> Keep <code>admitted</code> and the inputs <code>age</code>, <code>sex</code>, <code>body_part</code>, <code>diagnosis</code> and <code>location</code>, as factors (numeric for <code>age</code>). Body part and diagnosis have many rare levels: keep the most common ones with <code>fct_lump_n()</code>, for example <code>fct_lump_n(body_part, 10)</code>.</p>
+<p><strong>Inputs.</strong> Keep <code>admitted</code>, <code>age</code> (numeric), and <code>sex</code>, <code>body_part</code>, <code>diagnosis</code>, <code>location</code> (factors). Lump rare levels, e.g. <code>fct_lump_n(body_part, 10)</code>.</p>
 </section>
 <section id="question-31" class="level4">
 <h4 class="anchored" data-anchor-id="question-31">Question 31</h4>
-<p><strong>Baseline.</strong> What accuracy do you get by always predicting <code>no</code>? Every model must be compared with this number.</p>
+<p><strong>Baseline.</strong> What accuracy do you get by always predicting <code>no</code>? Compare every model with this.</p>
 </section>
 <section id="question-32" class="level4">
 <h4 class="anchored" data-anchor-id="question-32">Question 32</h4>
-<p><strong>Split.</strong> Split the data into training and testing, 70 : 30, with <code>set.seed()</code>.</p>
+<p><strong>Split</strong> 70 : 30 into training and testing, with <code>set.seed()</code>.</p>
 </section>
 <section id="question-33" class="level4">
 <h4 class="anchored" data-anchor-id="question-33">Question 33</h4>
-<p><strong>Decision tree.</strong> With <code>caret</code>, train a decision tree with <code>method = &quot;rpart2&quot;</code>, which tunes <code>maxdepth</code>, the largest number of questions the tree can ask. Use 5-fold cross-validation and <code>sampling = &quot;down&quot;</code>, which balances <code>yes</code> and <code>no</code> in training. Plot the tree.</p>
+<p><strong>Decision tree.</strong> Train it with <code>caret</code> and plot it. <code>method = &quot;rpart2&quot;</code> tunes <code>maxdepth</code> (the most questions the tree can ask); <code>sampling = &quot;down&quot;</code> balances <code>yes</code> and <code>no</code> in training.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(caret)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rpart.plot)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -3015,50 +2961,45 @@ Important
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>              <span class="at">method =</span> <span class="st">&quot;rpart2&quot;</span>, <span class="at">trControl =</span> ctrl,</span>
 <span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>              <span class="at">tuneGrid =</span> <span class="fu">data.frame</span>(<span class="at">maxdepth =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>))</span>
 <span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="fu">rpart.plot</span>(tree<span class="sc">$</span>finalModel)     <span class="co"># the tree</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Use <code>train(x = ..., y = ...)</code> as above, not a formula such as <code>admitted ~ .</code>. With a formula, <code>caret</code> turns every factor into 0/1 columns, and the tree shows hard-to-read splits like <code>diagnosisFracture &gt;= 0.5</code>.</p>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="fu">rpart.plot</span>(tree<span class="sc">$</span>finalModel)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Use <code>train(x = ..., y = ...)</code>, not <code>admitted ~ .</code>: a formula turns factors into 0/1 columns, giving splits like <code>diagnosisFracture &gt;= 0.5</code>.</p>
 </section>
 <section id="question-34" class="level4">
 <h4 class="anchored" data-anchor-id="question-34">Question 34</h4>
-<p><strong>Test.</strong> Test the tree <strong>once</strong> on the test data. How many of the admitted patients in the test data does the tree find?</p>
+<p><strong>Test</strong> the tree <strong>once</strong> on the test data. How many of the admitted patients does it find?</p>
 <p><em>Hint:</em> <code>pred &lt;- predict(tree, newdata = select(test, -admitted))</code>, then <code>confusionMatrix(pred, test$admitted, positive = &quot;yes&quot;)</code>.</p>
-<p>Your topic may have only a few hundred admitted cases, so do not expect a very accurate model. Your grade depends on a correct workflow and clear thinking, not on the accuracy.</p>
+<p>Do not expect high accuracy with a few hundred admitted cases. You are graded on a correct workflow and clear thinking, not accuracy.</p>
 </section>
 </section>
 </section>
 <section id="presentation" class="level2">
 <h2 class="anchored" data-anchor-id="presentation">Presentation</h2>
-<p>On the final exam day, <strong>Monday, Dec. 14, 12:00pm</strong>.</p>
-<p>Make your slides with <strong>Quarto</strong> (in RStudio: <em>File -&gt; New File -&gt; Quarto Presentation…</em>). As in the midterm, you do not need to rerun your code in the slides: save your plots as images and insert them with <code>![](plot.png){width=&quot;60%&quot;}</code>.</p>
-<p><strong>Present in 10 minutes:</strong></p>
+<p><strong>Monday, Dec. 14, 12:00pm.</strong> Make slides with Quarto (<em>File → New File → Quarto Presentation</em>). As in the midterm, insert saved plots as images, e.g. <code>![](plot.png){width=&quot;60%&quot;}</code>, instead of rerunning code.</p>
+<p><strong>10 minutes:</strong></p>
 <ol type="1">
-<li><strong>What is NEISS?</strong> One slide, in your own words: what one row is, and what a weight means.</li>
-<li><strong>Your topic</strong>, why you chose it, and how you got its data.</li>
-<li>Your best findings from <strong>2.3 and 2.4</strong> (and 2.6, if you did it).</li>
+<li><strong>What is NEISS?</strong> One slide, in your own words: what a row is and what a weight means.</li>
+<li><strong>Your topic</strong>: why, and how you got its data.</li>
+<li>Your best findings from <strong>2.3 and 2.4</strong> (and 2.6 if done).</li>
 <li><strong>Your dashboard</strong>, live.</li>
-<li><strong>One error or challenge</strong> you ran into, and how you solved it.</li>
+<li><strong>One error or challenge</strong>, and how you solved it.</li>
 </ol>
-<p><strong>Questions (about 3 minutes).</strong> I will ask you about your work, for example to explain a block of your code, to change an input and rerun it, or to explain what a number means.</p>
+<p><strong>Questions (about 3 minutes):</strong> e.g. explain a block of your code, change an input and rerun, or explain a number.</p>
 </section>
 <section id="ai-submission-and-grading" class="level2">
 <h2 class="anchored" data-anchor-id="ai-submission-and-grading">AI, Submission and Grading</h2>
 <section id="ai-tools" class="level3">
 <h3 class="anchored" data-anchor-id="ai-tools">AI tools</h3>
-<p>You may use AI tools to write and debug code. Two rules:</p>
+<p>You may use AI to write and debug code, but:</p>
 <ul>
-<li><strong>Your interpretations, summaries and slides must be in your own words.</strong></li>
-<li><strong>You must be able to explain any code you submit.</strong> If you cannot explain it during the questions, it does not count as your work.</li>
+<li><strong>Interpretations, summaries and slides must be in your own words.</strong></li>
+<li><strong>You must be able to explain any code you submit</strong>, or it does not count as your work.</li>
 </ul>
-<p>An AI tool has not read the <a href="https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf">coding manual</a> and has not seen your data. It often writes code that runs but gives a wrong number, for example by counting rows instead of summing weights, or by missing <code>Product_2</code> and <code>Product_3</code>. Check its work.</p>
+<p>AI has not read the <a href="https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf">coding manual</a> or seen your data. Its code often runs but gives wrong numbers, e.g. counting rows instead of summing weights, or missing <code>Product_2</code> and <code>Product_3</code>. Check it.</p>
 </section>
 <section id="what-to-submit" class="level3">
 <h3 class="anchored" data-anchor-id="what-to-submit">What to submit</h3>
-<p>Post these on your GitHub page, and submit the link to Canvas:</p>
+<p>Post on your GitHub page and submit the link to Canvas:</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Item</th>
@@ -3067,7 +3008,7 @@ Important
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Notebook with Parts 1 and 2, which runs from top to bottom</td>
+<td style="text-align: left;">Notebook (Parts 1 and 2), runs top to bottom</td>
 <td style="text-align: left;"><code>.qmd</code> and <code>.html</code></td>
 </tr>
 <tr class="even">
@@ -3129,7 +3070,7 @@ Important
 </tr>
 </tbody>
 </table>
-<p><strong>What earns full credit:</strong></p>
+<p><strong>Full credit:</strong></p>
 <ul>
 <li><strong>Correctness:</strong> right methods, weights used correctly</li>
 <li><strong>Communication:</strong> clear plots and text, numbers explained in plain words</li>

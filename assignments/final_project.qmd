@@ -16,63 +16,47 @@ editor: visual
 
 ## At a Glance
 
-Every year, millions of Americans go to an emergency room (ER) with an injury linked to an everyday product: stairs, beds, bicycles, basketballs, ladders. In this project you analyze these ER visits using the **National Electronic Injury Surveillance System (NEISS)**.
-
-The project has two parts:
+Millions of Americans go to the ER each year with an injury involving an everyday product: stairs, beds, bicycles, ladders. You will analyze these visits with the **National Electronic Injury Surveillance System (NEISS)**.
 
 | Part | Data | What you do |
 |:--|:--|:--|
-| **1. Understand the data** | The 2025 file | Learn what a row, a weight and a product mean, and clean the data |
-| **2. Your topic** | Your topic, 2019–2025 | Build your topic's data, then wrangling, visualization and a dashboard. A model is optional, for extra credit |
+| **1. Understand the data** | 2025 file | Learn what a row, a weight and a product mean; clean the data |
+| **2. Your topic** | Your topic, 2019–2025 | Build the data, then wrangling, plots and a dashboard. Optional model for extra credit |
 
-In Part 2, **everyone answers the same questions**, each on their own topic, so everyone gets different results.
+In Part 2, **everyone answers the same questions**, each on their own topic.
 
-On the final exam day (**Monday, Dec. 14, 12:00pm**), you present your project with Quarto slides.
-
-::: callout-note
-## Before you start
-
-- This is an **individual** project.
-- Use `set.seed()` everywhere you sample or split data, so your results can be reproduced.
-:::
+- **Individual** project.
+- Use `set.seed()` whenever you sample or split data.
+- Present with Quarto slides on the final exam day, **Monday, Dec. 14, 12:00pm**.
 
 ## The Data
 
 ### What NEISS is
 
-NEISS is run by the U.S. **Consumer Product Safety Commission (CPSC)**. About 100 hospitals with an ER, chosen as a **probability sample** of all U.S. hospitals with an ER, report to NEISS. At each hospital, a coordinator reads the ER records, codes every visit for an injury linked to a consumer product, and writes a short narrative, for example:
+NEISS is run by the **Consumer Product Safety Commission (CPSC)**. In about 100 hospitals, a **probability sample** of all U.S. hospitals with an ER, a coordinator codes every ER visit for an injury involving a consumer product, with a short narrative:
 
-> 5YOM LAC LIP, FELL JUMPING ON TRAMPOLINE
+> 5YOM LAC LIP, FELL JUMPING ON TRAMPOLINE *(5-year-old male, cut lip)*
 
-(5-year-old male, laceration of the lip.)
-
-**One row is one ER visit**: one person, on one day. The product is a column that describes what was involved. It is not the unit of the data.
+**One row is one ER visit** (one person, on one day). The product is a column describing what was involved, not the unit of the data.
 
 ### Get the data
 
-- **Yearly data files** (`.tsv`), one per year: [2019](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2019/neiss2019.tsv), [2020](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2020/neiss2020.tsv), [2021](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2021/neiss2021.tsv), [2022](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2022/neiss2022.tsv), [2023](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2023/neiss2023.tsv), [2024](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2024/neiss2024.tsv), [2025](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2025/neiss2025.tsv).
-- **Lookup files** (code → label), ready to join to the data: [sex](https://bryantstats.github.io/math421/data/neiss/sex.csv), [disposition](https://bryantstats.github.io/math421/data/neiss/disposition.csv), [location](https://bryantstats.github.io/math421/data/neiss/location.csv), [body part](https://bryantstats.github.io/math421/data/neiss/body_part.csv), [diagnosis](https://bryantstats.github.io/math421/data/neiss/diagnosis.csv) and [products](https://bryantstats.github.io/math421/data/neiss/products.csv). See Question 3.
-- **Coding manual:** [January 2025 NEISS Coding Manual](https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf). This is your main reference for every code.
-- **Data dictionary:** [Excel file](https://www.cpsc.gov/s3fs-public/DataDictionary042022.xlsx)
-- **Official estimates:** [NEISS Query Builder](https://www.cpsc.gov/cgibin/NEISSQuery/home.aspx). Use it to check your numbers.
-- **How estimates work:** [Explanation of NEISS Estimates](https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data/Explanation-Of-NEISS-Estimates-Obtained-Through-The-CPSC-Website)
-
-Size of the files:
+- **Yearly files** (`.tsv`): [2019](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2019/neiss2019.tsv), [2020](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2020/neiss2020.tsv), [2021](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2021/neiss2021.tsv), [2022](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2022/neiss2022.tsv), [2023](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2023/neiss2023.tsv), [2024](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2024/neiss2024.tsv), [2025](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2025/neiss2025.tsv). All have the same 25 columns. We start at 2019, when CPSC changed several variables (including a longer narrative).
+- **Lookup files** (code → label): [sex](https://bryantstats.github.io/math421/data/neiss/sex.csv), [disposition](https://bryantstats.github.io/math421/data/neiss/disposition.csv), [location](https://bryantstats.github.io/math421/data/neiss/location.csv), [body part](https://bryantstats.github.io/math421/data/neiss/body_part.csv), [diagnosis](https://bryantstats.github.io/math421/data/neiss/diagnosis.csv), [products](https://bryantstats.github.io/math421/data/neiss/products.csv). See Question 3.
+- **[Coding manual](https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf)** (January 2025): your main reference for every code.
+- [Data dictionary](https://www.cpsc.gov/s3fs-public/DataDictionary042022.xlsx), [NEISS Query Builder](https://www.cpsc.gov/cgibin/NEISSQuery/home.aspx) (official estimates, to check your numbers), [how estimates work](https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data/Explanation-Of-NEISS-Estimates-Obtained-Through-The-CPSC-Website).
 
 | Year | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
 |:--|--:|--:|--:|--:|--:|--:|--:|
 | Rows | 358,716 | 309,370 | 340,444 | 323,343 | 338,265 | 361,672 | 410,201 |
 | File size | 61 MB | 56 MB | 63 MB | 61 MB | 63 MB | 73 MB | 82 MB |
 
-All files have the same 25 columns. We start at 2019 because CPSC changed several variables that year, including a longer narrative.
-
-A way to read one file, after downloading [`neiss2025.tsv`](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2025/neiss2025.tsv) to your project folder:
+Read a file you downloaded to your project folder:
 
 ```r
 library(tidyverse)
 
-# Read all columns as text first: most columns are codes, not numbers.
-# The column names in the CPSC files are wrapped in quotes, so remove them.
+# Read all columns as text (most are codes), and remove the quotes around the column names.
 df <- read_tsv("neiss2025.tsv", col_types = cols(.default = "c"), quote = "") %>%
   rename_with(~ str_remove_all(.x, '"')) %>%
   mutate(Weight = as.numeric(Weight))
@@ -83,42 +67,40 @@ df <- read_tsv("neiss2025.tsv", col_types = cols(.default = "c"), quote = "") %>
 | Column | What it is | Watch out |
 |:--|:--|:--|
 | `CPSC_Case_Number` | Case ID | |
-| `Treatment_Date` | Date of the ER visit | Text: convert with `mdy()` |
-| `Age` | Age in years | **201–223 mean months** (215 = 15 months old) |
+| `Treatment_Date` | Date of the visit | Text: convert with `mdy()` |
+| `Age` | Age in years | **201–223 are months** (215 = 15 months) |
 | `Sex`, `Race`, `Hispanic` | Coded | "Not recorded" is a code, not `NA` |
-| `Body_Part`, `Diagnosis` | Injured body part and type of injury, coded | e.g. `Diagnosis` 57 = Fracture |
-| `Body_Part_2`, `Diagnosis_2` | A second injury, if any | Mostly empty |
-| `Disposition` | What happened to the patient | 1 treated and released, 2 transferred, 4 admitted, 5 held for observation, 6 left without being seen, 8 died, 9 not recorded |
-| `Location` | Where the injury happened | 0 (not recorded) is very common |
-| `Fire_Involvement`, `Alcohol`, `Drug` | Involvement of fire, alcohol, drugs | Read the manual for the codes |
-| `Product_1`, `Product_2`, `Product_3` | Up to 3 products involved | A product can be in **any** of the three. An empty slot is `0` |
-| `Narrative_1` | Short description of what happened | Abbreviations and typos |
-| `Stratum`, `PSU` | Hospital size group and hospital ID | Part of the sampling design |
-| `Weight` | How many U.S. ER visits this case represents | **The most important column** |
+| `Body_Part`, `Diagnosis` | Body part and type of injury | e.g. `Diagnosis` 57 = Fracture |
+| `Body_Part_2`, `Diagnosis_2` | Second injury | Mostly empty |
+| `Disposition` | What happened to the patient | 1 released, 2 transferred, 4 admitted, 5 observation, 6 left without being seen, 8 died, 9 not recorded |
+| `Location` | Where it happened | Often 0 (not recorded) |
+| `Fire_Involvement`, `Alcohol`, `Drug` | Fire, alcohol, drugs | See the manual |
+| `Product_1`, `Product_2`, `Product_3` | Up to 3 products | Your product can be in **any** of the three. Empty = `0` |
+| `Narrative_1` | What happened | Abbreviations and typos |
+| `Stratum`, `PSU` | Hospital size group, hospital ID | Sampling design |
+| `Weight` | U.S. ER visits this case represents | **The most important column** |
 
 ### Three things to keep in mind
 
 ::: callout-important
-**1. Rows are not U.S. injuries.** NEISS is a sample, and hospitals are not sampled equally. Each case has a `Weight`: the number of U.S. ER visits it represents. The **national estimate** of a group is `sum(Weight)`, not the number of rows. CPSC warns that raw case counts "should not be used for comparative purposes." Use estimates for every comparison in this project.
-
-**2. "Associated with" does not mean "caused by."** A patient who falls down the stairs and hits the floor is counted for stairs *and* for floors. Neither caused the injury; both were involved.
-
-**3. NEISS counts ER visits, not risk.** If bicycles have more injuries than unicycles, it does not make bicycles more dangerous: far more people ride them. Avoid words like "dangerous" and "risky" unless you have exposure data.
+1. **Rows are not U.S. injuries.** Hospitals are not sampled equally, so each case has a `Weight`. Use the **national estimate**, `sum(Weight)`, for every comparison, not the number of rows: CPSC warns that raw counts "should not be used for comparative purposes."
+2. **"Associated with" is not "caused by."** A fall down the stairs onto the floor counts for stairs *and* floors.
+3. **NEISS counts ER visits, not risk.** More bicycle than unicycle injuries does not make bicycles more dangerous: more people ride them. Avoid "dangerous" or "risky" without exposure data.
 :::
 
 The narratives are de-identified. Do not try to identify any patient or hospital.
 
 ## Part 1: Understand the Data
 
-Use the **2025** file only. Read it with the code in *Get the data*.
+Use the **2025** file only.
 
 ### Question 1
 
-**Dates.** Convert `Treatment_Date` to a date, and create the variables `month` and `weekday`.
+**Dates.** Convert `Treatment_Date` to a date, and create `month` and `weekday`.
 
 *Hint:* `mutate(date = mdy(Treatment_Date), month = month(date, label = TRUE), weekday = wday(date, label = TRUE))` (package `lubridate`).
 
-Then remove the broken rows, which have no date or no weight (a line break inside a narrative can split one ER visit into two broken rows):
+Then remove the broken rows (no date or no weight; a line break in a narrative can split a visit into two rows):
 
 ```r
 df <- df %>% filter(!is.na(date), !is.na(Weight))
@@ -126,11 +108,11 @@ df <- df %>% filter(!is.na(date), !is.na(Weight))
 
 ### Question 2
 
-**Age.** Create a variable `age` in years, using the [coding manual](https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf): ages above 200 are months (215 = 15 months old). `Age = 0` means "age not recorded" (45 cases in 2025): make it `NA`.
+**Age.** Create `age` in years: ages above 200 are months (215 = 15 months), and `Age = 0` means "not recorded" (45 cases): make it `NA`.
 
-*Hint:* First `Age = as.numeric(Age)`. Then `case_when()` with three cases: `Age == 0 ~ NA`, `Age > 200 ~ (Age - 200) / 12`, and `TRUE ~ Age`.
+*Hint:* `Age = as.numeric(Age)`, then `case_when(Age == 0 ~ NA, Age > 200 ~ (Age - 200) / 12, TRUE ~ Age)`.
 
-Then create the age groups with this code:
+Then create the age groups:
 
 ```r
 df <- df %>%
@@ -140,23 +122,13 @@ df <- df %>%
 
 ### Question 3
 
-**Labels.** The data stores codes, not words: `Body_Part = 75` means *Head*, and `Disposition = 4` means *Admitted*. A table or a plot of codes is hard to read (what is body part 75?), so you need a column with the meaning of each code. The meanings are not in the data file: they are in separate lookup files (see *Get the data*), one small table per variable. **Joining** brings the two together: for each row of the data, `left_join()` finds its code in the lookup table and adds the label in a new column. You could write the labels yourself with `case_when()`, but `Body_Part` alone has 26 codes, and `left_join()` does all of them in one line.
+**Labels.** The data stores codes (`Body_Part = 75` is *Head*), which make unreadable tables and plots. The labels are in the lookup files. `left_join()` adds them in one line, instead of writing 26 cases of `case_when()` for `Body_Part` alone.
 
-Join the labels of `Body_Part`, `Sex`, `Diagnosis`, `Disposition` and `Location` with `left_join()`.
+Join the labels of `Body_Part`, `Sex`, `Diagnosis`, `Disposition` and `Location`.
 
 ::: callout-tip
 ## How `left_join()` works
-A lookup file is a small table with a code column and a label column:
-
-| Body_Part | body_part |
-|:--|:--|
-| 75 | Head |
-| 76 | Face |
-| 82 | Hand |
-| 87 | Not recorded |
-| ... | ... |
-
-`left_join()` finds each row's code in the lookup table and adds the label next to it. **Every row of your data is kept** (the data is the "left" table). A code that is not in the lookup table gets `NA`.
+For each row, `left_join()` finds its code in the lookup table and adds the label. **Every row of your data is kept**; a code missing from the lookup table gets `NA`.
 
 ```r
 url <- "https://bryantstats.github.io/math421/data/neiss/"
@@ -175,30 +147,29 @@ df %>% select(Body_Part, body_part) %>% head()
 | 82 | | 82 | Hand |
 | 87 | | 87 | Not recorded |
 
-The column names must match: `Body_Part` in the data and in the lookup file. The new column `body_part` (lower case) holds the label.
-
-Read the lookup files with `col_types = cols(.default = "c")`, like the data, so that the codes are text on both sides. A join cannot match text with numbers.
+- The code column has the same name in both tables (`Body_Part`); the label is the new lower-case column (`body_part`).
+- Read the lookup files as text (`cols(.default = "c")`), like the data: a join cannot match text with numbers.
 :::
 
-*Hint:* Do the same as for `Body_Part` with [`sex.csv`](https://bryantstats.github.io/math421/data/neiss/sex.csv), [`diagnosis.csv`](https://bryantstats.github.io/math421/data/neiss/diagnosis.csv), [`disposition.csv`](https://bryantstats.github.io/math421/data/neiss/disposition.csv) and [`location.csv`](https://bryantstats.github.io/math421/data/neiss/location.csv). Check that `nrow(df)` does not change.
+*Hint:* Do the same with [`sex.csv`](https://bryantstats.github.io/math421/data/neiss/sex.csv), [`diagnosis.csv`](https://bryantstats.github.io/math421/data/neiss/diagnosis.csv), [`disposition.csv`](https://bryantstats.github.io/math421/data/neiss/disposition.csv) and [`location.csv`](https://bryantstats.github.io/math421/data/neiss/location.csv). `nrow(df)` should not change.
 
 ### Question 4
 
-**Hidden missing values.** In NEISS, a missing value is usually not `NA` but a normal-looking code. These are the codes for "not recorded" (from the [coding manual](https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf)):
+**Hidden missing values.** In NEISS, "not recorded" is a normal-looking code, not `NA` ([coding manual](https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf)):
 
-| Variable | Code | Label after the join (Question 3) | Meaning |
+| Variable | Code | Label after the join | Not recorded |
 |:--|:--|:--|:--|
-| `Sex` | 0 | Not recorded | Sex not recorded |
-| `Race` | 0 | (no lookup file) | Race not stated in the ER record |
-| `Location` | 0 | Not recorded | Place of the injury not recorded |
-| `Disposition` | 9 | Not recorded | What happened to the patient not recorded |
-| `Body_Part` | 87 | Not recorded | Body part not recorded |
+| `Sex` | 0 | Not recorded | Sex |
+| `Race` | 0 | (no lookup file) | Race |
+| `Location` | 0 | Not recorded | Place of the injury |
+| `Disposition` | 9 | Not recorded | What happened to the patient |
+| `Body_Part` | 87 | Not recorded | Body part |
 
-Be careful: a `0` is not always missing. `Body_Part = 0` means **Internal** (internal organs), and `Product_2 = 0` means "no second product".
+But not every `0` is missing: `Body_Part = 0` is **Internal** (organs), and `Product_2 = 0` means no second product.
 
-Change all of these "not recorded" values to `NA`.
+Change these "not recorded" values to `NA`.
 
-*Hint:* Use `na_if()`:
+*Hint:*
 
 ```r
 df <- df %>%
@@ -211,7 +182,7 @@ df <- df %>%
 
 ### Question 5
 
-**Weights.** NEISS is a sample of about 100 hospitals, so one row is not one U.S. ER visit. Each case has a `Weight`: the number of U.S. ER visits it represents. A case with `Weight = 105` stands for about 105 ER visits in the U.S. The **national estimate** of a group is the sum of its weights, `sum(Weight)`, not its number of rows. Weights differ between hospitals: a case from a small hospital (`Stratum` S) has a weight of about 105, and a case from a children's hospital (`Stratum` C) about 7.
+**Weights.** A case with `Weight = 105` stands for about 105 U.S. ER visits. Weights depend on the hospital: about 105 for a small hospital (`Stratum` S), about 7 for a children's hospital (`Stratum` C).
 
 Compute the national estimate of all ER visits in 2025.
 
@@ -225,56 +196,56 @@ Compute the national estimate of all ER visits in 2025.
 
 ### Question 7
 
-**Products per visit.** A visit can involve up to 3 products, in `Product_1`, `Product_2` and `Product_3`. An empty slot is the code `0`, not `NA`. What percentage of visits have 1, 2 and 3 products?
+**Products per visit.** What percentage of visits have 1, 2 and 3 products? (An empty slot is `0`, not `NA`.)
 
-*Hint:* `(Product_1 != "0")` is `TRUE` or `FALSE`, and R counts `TRUE` as 1, so `n_products = (Product_1 != "0") + (Product_2 != "0") + (Product_3 != "0")`. Then `count(n_products) %>% mutate(percent = 100 * n / sum(n))`.
+*Hint:* R counts `TRUE` as 1, so `n_products = (Product_1 != "0") + (Product_2 != "0") + (Product_3 != "0")`. Then `count(n_products) %>% mutate(percent = 100 * n / sum(n))`.
 
 ## Part 2: Your Topic
 
-In Part 2 you build the data for **one topic**, and then answer the same questions as everyone else, on your topic.
+Build the data for **one topic**, then answer the same questions as everyone else.
 
 ::: callout-note
 ## Example topic: ladders
-The code examples in Part 2 use **ladders**: stepladders (code 618), extension or straight ladders (4077), and other ladders (4078). Replace the ladder codes with your own. For 2.5, see the ladder example: the [dashboard](final/ladder_example/ladder_dashboard.html), its [code](final/ladder_example/ladder_dashboard.qmd), and its data, [`ladders.rds`](final/ladder_example/data/ladders.rds) and [`products.csv`](final/ladder_example/data/products.csv).
+The code examples use **ladders**: stepladders (618), extension or straight ladders (4077) and other ladders (4078). Replace these codes with yours. Example [dashboard](final/ladder_example/ladder_dashboard.html), its [code](final/ladder_example/ladder_dashboard.qmd) and data ([`ladders.rds`](final/ladder_example/data/ladders.rds), [`products.csv`](final/ladder_example/data/products.csv)).
 
-Ladders is the example, so it cannot be chosen as a topic.
+Ladders cannot be chosen as a topic.
 :::
 
 ### 2.1 Choose Your Topic
 
 Your topic can be:
 
-1. **A product or sport**, for example skateboards, basketball or lawn mowers. NEISS products are much broader than things you buy: stairs, floors, bathtubs and doors are "products" too.
-2. **A type of injury across all products**, for example concussions among teenagers, or finger injuries. Harder, but often more interesting.
+1. **A product or sport**, e.g. skateboards, basketball, lawn mowers. Stairs, floors, bathtubs and doors are "products" too.
+2. **A type of injury across all products**, e.g. concussions among teenagers, finger injuries. Harder, but often more interesting.
 
 **Rules**
 
-- Use the years **2019 to 2025**.
-- Your topic must have at least **200 cases** where the patient was admitted, transferred or held for observation (`Disposition` 2, 4 or 5) in 2019–2025, so that the admission results (and the optional model) are possible.
-- Broad topics such as stairs, floors or beds need a sharper focus, for example *stairs among people 65 and older*.
-- Some activities have no code of their own (pickleball, for example, is coded under a broader ball-sports code). If your topic is one of them, find the cases in the narrative, and read some of them to check that they really are about your topic:
+- Years **2019 to 2025**.
+- At least **200 cases** admitted, transferred or held for observation (`Disposition` 2, 4 or 5), for the admission results and the optional model.
+- Narrow broad topics (stairs, floors, beds), e.g. *stairs among people 65 and older*.
+- Some activities have no code (pickleball is under a broader ball-sports code). Search the narrative instead, and read some cases to check them:
 
 ```r
 filter(str_detect(Narrative_1, "PICKLEBALL"))
 ```
 
-**Some ideas:** basketball, football, soccer, baseball or softball, hockey, cheerleading, golf, horseback riding, bicycles, skateboards, e-scooters, ATVs, golf carts, lawn mowers, knives, swimming pools, bathtubs or showers, cribs and other nursery products, playground equipment, sleds, fireworks, pickleball, trampolines. Check the number of admitted cases before you sign up: some of these may be too small.
+**Ideas:** basketball, football, soccer, baseball or softball, hockey, cheerleading, golf, horseback riding, bicycles, skateboards, e-scooters, ATVs, golf carts, lawn mowers, knives, swimming pools, bathtubs or showers, nursery products, playground equipment, sleds, fireworks, pickleball, trampolines. Some may have too few admitted cases: check first.
 
 ### 2.2 Get Your Topic's Data
 
 #### Question 8
 
-**Find your codes.** Look up your product codes in [`products.csv`](https://bryantstats.github.io/math421/data/neiss/products.csv) or in the [coding manual](https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf). For ladders:
+**Find your codes** in [`products.csv`](https://bryantstats.github.io/math421/data/neiss/products.csv) or the [coding manual](https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf). For ladders:
 
 ```r
 products %>% filter(str_detect(product, "ladder|Ladder"))
 ```
 
-This finds stepladders (618), extension or straight ladders (4077), and other ladders (4078). It also finds fire escape devices (711), whose name says "excluding ladders": read the list, and keep only the codes that are really your topic.
+This also finds 711, fire escape devices "excluding ladders": keep only the codes that are really your topic.
 
 #### Question 9
 
-**Filter each year, and combine.** Read each year from 2019 to 2025 ([2019](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2019/neiss2019.tsv), [2020](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2020/neiss2020.tsv), [2021](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2021/neiss2021.tsv), [2022](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2022/neiss2022.tsv), [2023](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2023/neiss2023.tsv), [2024](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2024/neiss2024.tsv), [2025](https://www.cpsc.gov/cgibin/NEISSQuery/Data/Archived%20Data/2025/neiss2025.tsv)), and keep only the visits of your topic, in **any** of the three product columns. Then stack the years with `bind_rows()`:
+**Filter each year, and combine.** For each year from 2019 to 2025 ([Get the data](#get-the-data)), keep the visits with your codes in **any** product column, then stack the years with `bind_rows()`:
 
 ```r
 codes <- c("618", "4077", "4078")   # ladders: replace with your codes, as text
@@ -284,16 +255,14 @@ d19 <- read_tsv("neiss2019.tsv", col_types = cols(.default = "c"), quote = "") %
   filter(Product_1 %in% codes | Product_2 %in% codes | Product_3 %in% codes)
 # ... the same for 2020 to 2025: d20, d21, d22, d23, d24, d25
 
-topic <- bind_rows(d19, d20, d21, d22, d23, d24, d25)
+topic <- bind_rows(d19, d20, d21, d22, d23, d24, d25)   # works: same 25 text columns every year
 ```
-
-`bind_rows()` works because every year has the same 25 columns, all read as text.
 
 #### Question 10
 
-**Clean your data.** Use your code from Part 1 on `topic`: `Weight` as a number, dates and the broken rows, `age` and `age_group`, the labels, and the missing values (`NA`).
+**Clean your data** with your Part 1 code: `Weight` as a number, dates and broken rows, `age` and `age_group`, labels, and missing values.
 
-Then add `year` and the target `admitted` (`yes` when `Disposition` is 2, 4 or 5: transferred, admitted, held for observation; `no` when it is 1; `NA` otherwise):
+Then add `year` and the target `admitted` (`yes` for `Disposition` 2, 4, 5; `no` for 1; `NA` otherwise):
 
 ```r
 topic <- topic %>%
@@ -304,13 +273,13 @@ topic <- topic %>%
 
 #### Question 11
 
-**Check.** How many admitted cases does your topic have? It must have at least 200.
+**Check.** How many admitted cases does your topic have? (At least 200.)
 
 *Hint:* `sum(topic$admitted == "yes", na.rm = TRUE)`.
 
 #### Question 12
 
-**Save your data** with `write_rds(topic, "topic.rds")`. From now on, read only this file. You do not need the large files any more.
+**Save** with `write_rds(topic, "topic.rds")`. From now on, read only this file, not the large ones.
 
 ### 2.3 Data Wrangling and Calculation
 
@@ -324,93 +293,91 @@ Use national estimates (`sum(Weight)`).
 
 #### Question 14
 
-**Who is hurt.** What percentage of the estimated ER visits are male, and what percentage female?
+**Who is hurt.** What percentage of the estimated ER visits are male and female?
 
 *Hint:* `group_by(sex) %>% summarise(estimate = sum(Weight)) %>% mutate(percent = 100 * estimate / sum(estimate))`.
 
 #### Question 15
 
-**Injuries.** What are the 5 most common diagnoses, as a percentage of the estimated ER visits?
+**Injuries.** What are the 5 most common diagnoses (% of estimated visits)?
 
-*Hint:* The same pattern as Question 14, with `diagnosis`, then `slice_max(estimate, n = 5)`.
+*Hint:* As in Question 14, with `diagnosis`, then `slice_max(estimate, n = 5)`.
 
 #### Question 16
 
-**Place.** What percentage of the visits happen at each location (home, sports place, school, ...)?
+**Place.** What percentage of visits happen at each location?
 
-*Hint:* The same pattern with `location`. Keep the `NA` row (location not recorded) in the table: it is part of the answer.
+*Hint:* As in Question 14, with `location`. Keep the `NA` row (not recorded): it is part of the answer.
 
 #### Question 17
 
 **Time.** Which month has the most estimated ER visits, on average per year?
 
-*Hint:* Your data has 7 years, so the average per year of a month is `sum(Weight) / 7`.
+*Hint:* 7 years, so the average per year is `sum(Weight) / 7`.
 
 #### Question 18
 
 **Admission.** What percentage of your topic's ER visits end in admission?
 
-*Hint:* Keep the cases with an answer, `filter(!is.na(admitted))`. The admission percentage is `100 * sum(Weight[admitted == "yes"]) / sum(Weight)`.
+*Hint:* `filter(!is.na(admitted))`, then `100 * sum(Weight[admitted == "yes"]) / sum(Weight)`.
 
 #### Question 19
 
-Write a paragraph to summarize your findings.
+Write a paragraph summarizing your findings.
 
 ### 2.4 Visualization
 
-All plots need a title, axis labels and a caption. Plot **national estimates**, not counts of rows. Write "estimated ER visits", not "injuries", in your labels. **Title each plot with its finding**, for example *"Children 3 to 5 have the highest share of fractures"*, not *"Fractures by age"*.
+Every plot needs a title, axis labels and a caption. Plot **national estimates**, and say "estimated ER visits", not "injuries". **Title each plot with its finding**: *"Children 3 to 5 have the highest share of fractures"*, not *"Fractures by age"*.
 
 #### Question 20
 
-**Trend:** plot the estimated ER visits per year, 2019–2025.
+**Trend:** estimated ER visits per year, 2019–2025.
 
 *Hint:* `group_by(year) %>% summarise(estimate = sum(Weight))`, then `geom_line()` and `geom_point()`.
 
 #### Question 21
 
-**Season:** plot the average estimated ER visits per month.
+**Season:** average estimated ER visits per month.
 
 *Hint:* `sum(Weight) / 7` by `month`, then `geom_col()`.
 
 #### Question 22
 
-**Age:** plot the distribution of age, for males and females. Use `geom_histogram(aes(weight = Weight))` so that each case counts by its weight.
+**Age:** age distribution for males and females.
 
-*Hint:* Add `facet_wrap(~ sex, ncol = 1)`, and keep only `"Male"` and `"Female"`.
+*Hint:* `geom_histogram(aes(weight = Weight))` (so each case counts by its weight) and `facet_wrap(~ sex, ncol = 1)`, keeping only `"Male"` and `"Female"`.
 
 #### Question 23
 
-**Heatmap:** plot age group × body part, as a percentage within each age group.
+**Heatmap:** age group × body part, as a percentage within each age group.
 
-*Hint:* Compute `estimate` by `age_group` and `body_part`, then `group_by(age_group) %>% mutate(percent = 100 * estimate / sum(estimate))`, and plot with `geom_tile(aes(fill = percent))`.
+*Hint:* `estimate` by `age_group` and `body_part`, then `group_by(age_group) %>% mutate(percent = 100 * estimate / sum(estimate))` and `geom_tile(aes(fill = percent))`.
 
 #### Question 24
 
-**Diagnosis:** plot a filled bar chart (`position = "fill"`) of the top 5 diagnoses by age group.
+**Diagnosis:** top 5 diagnoses by age group, as a filled bar chart.
 
-*Hint:* `fct_lump_n(diagnosis, 5, w = Weight)` keeps the 5 largest diagnoses and groups the rest as "Other". Then `geom_col(position = "fill")`.
+*Hint:* `fct_lump_n(diagnosis, 5, w = Weight)` keeps the 5 largest and groups the rest as "Other". Then `geom_col(position = "fill")`.
 
 #### Question 25
 
-**Admission:** plot the percentage admitted by age group, with bars side by side for males and females.
+**Admission:** percentage admitted by age group, males and females side by side.
 
-*Hint:* Put the formula of Question 18 in `summarise()` after `group_by(age_group, sex)`, then `geom_col(position = "dodge")`.
+*Hint:* The formula of Question 18 in `summarise()` after `group_by(age_group, sex)`, then `geom_col(position = "dodge")`.
 
 #### Question 26
 
-**Facets:** plot the location of the injury by sex, with `facet_wrap()`.
+**Facets:** location of the injury by sex.
 
 *Hint:* `group_by(sex, location) %>% summarise(estimate = sum(Weight))`, then `geom_col()` and `facet_wrap(~ sex)`.
 
 #### Question 27
 
-**Other products:** plot the top 10 other products involved in your topic's visits.
-
-Use `pivot_longer()` to make `topic_long`, with one row per visit–product pair, without the empty slots and without your own codes.
+**Other products:** the top 10 other products in your topic's visits.
 
 ::: callout-tip
 ## How `pivot_longer()` works
-`pivot_longer()` turns several columns into rows:
+It turns the three product columns into rows: one row per visit–product pair. Other columns (`Weight`, `age`, ...) are copied to each row. Then drop the empty slots and your own codes:
 
 ```r
 topic_long <- topic %>%
@@ -425,64 +392,64 @@ topic_long <- topic %>%
 | B | 4078 | 0 | 0 | | A | Product_2 | 1807 |
 | | | | | | B | Product_1 | 4078 |
 
-All the other columns (`Weight`, `age`, ...) are copied to each new row. After removing your own codes (the ladder codes here), only the other products are left: 1807, floors. Then join the names with `left_join(products, by = "Product")`.
+After the filter, only 1807 (floors) is left. Add the names with `left_join(products, by = "Product")`.
 :::
 
-*Hint:* `topic_long %>% group_by(product) %>% summarise(estimate = sum(Weight)) %>% slice_max(estimate, n = 10)`, then sort the bars with `reorder(product, estimate)`.
+*Hint:* `topic_long %>% group_by(product) %>% summarise(estimate = sum(Weight)) %>% slice_max(estimate, n = 10)`; sort the bars with `reorder(product, estimate)`.
 
 ### 2.5 Dashboard
 
 #### Question 28
 
-Build **one static dashboard** that **summarizes the key ideas** of your data wrangling (2.3) and visualization (2.4), for a reader who will not read your notebook. Build it like the static dashboard of the [dashboard project](final/dashboard_project.html). It must have:
+Build **one static dashboard** summarizing the key ideas of 2.3 and 2.4 for someone who will not read your notebook, like the static dashboard of the [dashboard project](final/dashboard_project.html). It needs:
 
-- a **sidebar** with your 3–5 key findings, as short bullet points
-- at least **two pages**, each with a clear theme, for example *Overview*, *Who is hurt*, *How it happens*
-- **3 value boxes** with key numbers: national estimate, number of cases and admission percentage
-- at least **4 interactive plots** (`ggplotly()`), chosen from 2.4, each titled with its finding
-- at least **one table** of key calculations from 2.3, for example the top 5 diagnoses
-- **one number that matches your notebook**. Say which one in your notebook.
+- a **sidebar** with 3–5 key findings, as bullets
+- at least **two themed pages**, e.g. *Overview*, *Who is hurt*, *How it happens*
+- **3 value boxes**: national estimate, number of cases, admission percentage
+- at least **4 interactive plots** from 2.4 (`ggplotly()`), titled with their finding
+- at least **one table** from 2.3, e.g. the top 5 diagnoses
+- **one number that matches your notebook** (say which in your notebook)
 
-Do not put everything from your notebook in the dashboard: choose what matters most.
+Choose what matters most; do not include everything.
 
 Tips:
 
-- Look at the ladder example: the [dashboard](final/ladder_example/ladder_dashboard.html), its [code](final/ladder_example/ladder_dashboard.qmd), and its data, [`ladders.rds`](final/ladder_example/data/ladders.rds) and [`products.csv`](final/ladder_example/data/products.csv).
-- Start from the static dashboard template: [`q2_static.qmd`](final/dashboard_templates/q2_static.qmd) (see it rendered: [`q2_static.html`](final/dashboard_templates/q2_static.html)).
-- Read your `topic.rds` file at the top of the dashboard, and put the file in the same folder. Do not use paths like `C://Users/...`.
-- A static dashboard is a single `.html` file. Render it and publish it on your GitHub page, like your notebook. You do not need Posit Connect Cloud.
-- Reuse your plot and table code from 2.3 and 2.4. To make a plot interactive, save it as `p` and print `ggplotly(p)`.
+- See the ladder example: [dashboard](final/ladder_example/ladder_dashboard.html), [code](final/ladder_example/ladder_dashboard.qmd), data ([`ladders.rds`](final/ladder_example/data/ladders.rds), [`products.csv`](final/ladder_example/data/products.csv)).
+- Start from the template [`q2_static.qmd`](final/dashboard_templates/q2_static.qmd) ([rendered](final/dashboard_templates/q2_static.html)).
+- Put `topic.rds` in the dashboard's folder and read it at the top. No paths like `C://Users/...`.
+- It renders to one `.html` file: publish it on your GitHub page. No Posit Connect Cloud needed.
+- Reuse your code from 2.3 and 2.4. For an interactive plot, save it as `p` and print `ggplotly(p)`.
 
 ### 2.6 Modeling (Optional, 5 Extra Credit Points)
 
 ::: callout-note
 ## Optional
-This section is **optional**. It is worth up to **5 extra credit points**, on top of the 100 points of the project.
+Up to **5 extra credit points** on top of the 100.
 :::
 
-Can we tell which ER visits for your topic end in hospital admission? Everyone builds **one model, a decision tree**, with the same target and the same steps, on their topic's data.
+Can we predict which of your topic's ER visits end in admission? Everyone builds the same **decision tree**, on their own data.
 
 #### Question 29
 
-**Target.** The target is `admitted`. Keep only the cases where it is `yes` or `no`, in `model_df`. What percentage of the cases are `yes`?
+**Target.** Keep only the cases where `admitted` is `yes` or `no`, as `model_df`. What percentage are `yes`?
 
 *Hint:* `model_df <- filter(topic, !is.na(admitted))`, then `count(admitted) %>% mutate(percent = 100 * n / sum(n))`.
 
 #### Question 30
 
-**Inputs.** Keep `admitted` and the inputs `age`, `sex`, `body_part`, `diagnosis` and `location`, as factors (numeric for `age`). Body part and diagnosis have many rare levels: keep the most common ones with `fct_lump_n()`, for example `fct_lump_n(body_part, 10)`.
+**Inputs.** Keep `admitted`, `age` (numeric), and `sex`, `body_part`, `diagnosis`, `location` (factors). Lump rare levels, e.g. `fct_lump_n(body_part, 10)`.
 
 #### Question 31
 
-**Baseline.** What accuracy do you get by always predicting `no`? Every model must be compared with this number.
+**Baseline.** What accuracy do you get by always predicting `no`? Compare every model with this.
 
 #### Question 32
 
-**Split.** Split the data into training and testing, 70 : 30, with `set.seed()`.
+**Split** 70 : 30 into training and testing, with `set.seed()`.
 
 #### Question 33
 
-**Decision tree.** With `caret`, train a decision tree with `method = "rpart2"`, which tunes `maxdepth`, the largest number of questions the tree can ask. Use 5-fold cross-validation and `sampling = "down"`, which balances `yes` and `no` in training. Plot the tree.
+**Decision tree.** Train it with `caret` and plot it. `method = "rpart2"` tunes `maxdepth` (the most questions the tree can ask); `sampling = "down"` balances `yes` and `no` in training.
 
 ```r
 library(caret)
@@ -493,53 +460,51 @@ tree <- train(x = select(train, -admitted), y = train$admitted,
               method = "rpart2", trControl = ctrl,
               tuneGrid = data.frame(maxdepth = 1:6))
 
-rpart.plot(tree$finalModel)     # the tree
+rpart.plot(tree$finalModel)
 ```
 
-Use `train(x = ..., y = ...)` as above, not a formula such as `admitted ~ .`. With a formula, `caret` turns every factor into 0/1 columns, and the tree shows hard-to-read splits like `diagnosisFracture >= 0.5`.
+Use `train(x = ..., y = ...)`, not `admitted ~ .`: a formula turns factors into 0/1 columns, giving splits like `diagnosisFracture >= 0.5`.
 
 #### Question 34
 
-**Test.** Test the tree **once** on the test data. How many of the admitted patients in the test data does the tree find?
+**Test** the tree **once** on the test data. How many of the admitted patients does it find?
 
 *Hint:* `pred <- predict(tree, newdata = select(test, -admitted))`, then `confusionMatrix(pred, test$admitted, positive = "yes")`.
 
-Your topic may have only a few hundred admitted cases, so do not expect a very accurate model. Your grade depends on a correct workflow and clear thinking, not on the accuracy.
+Do not expect high accuracy with a few hundred admitted cases. You are graded on a correct workflow and clear thinking, not accuracy.
 
 ## Presentation
 
-On the final exam day, **Monday, Dec. 14, 12:00pm**.
+**Monday, Dec. 14, 12:00pm.** Make slides with Quarto (*File → New File → Quarto Presentation*). As in the midterm, insert saved plots as images, e.g. `![](plot.png){width="60%"}`, instead of rerunning code.
 
-Make your slides with **Quarto** (in RStudio: *File -> New File -> Quarto Presentation...*). As in the midterm, you do not need to rerun your code in the slides: save your plots as images and insert them with `![](plot.png){width="60%"}`.
+**10 minutes:**
 
-**Present in 10 minutes:**
-
-1. **What is NEISS?** One slide, in your own words: what one row is, and what a weight means.
-2. **Your topic**, why you chose it, and how you got its data.
-3. Your best findings from **2.3 and 2.4** (and 2.6, if you did it).
+1. **What is NEISS?** One slide, in your own words: what a row is and what a weight means.
+2. **Your topic**: why, and how you got its data.
+3. Your best findings from **2.3 and 2.4** (and 2.6 if done).
 4. **Your dashboard**, live.
-5. **One error or challenge** you ran into, and how you solved it.
+5. **One error or challenge**, and how you solved it.
 
-**Questions (about 3 minutes).** I will ask you about your work, for example to explain a block of your code, to change an input and rerun it, or to explain what a number means.
+**Questions (about 3 minutes):** e.g. explain a block of your code, change an input and rerun, or explain a number.
 
 ## AI, Submission and Grading
 
 ### AI tools
 
-You may use AI tools to write and debug code. Two rules:
+You may use AI to write and debug code, but:
 
-- **Your interpretations, summaries and slides must be in your own words.**
-- **You must be able to explain any code you submit.** If you cannot explain it during the questions, it does not count as your work.
+- **Interpretations, summaries and slides must be in your own words.**
+- **You must be able to explain any code you submit**, or it does not count as your work.
 
-An AI tool has not read the [coding manual](https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf) and has not seen your data. It often writes code that runs but gives a wrong number, for example by counting rows instead of summing weights, or by missing `Product_2` and `Product_3`. Check its work.
+AI has not read the [coding manual](https://www.cpsc.gov/s3fs-public/JANUARY-2025-NEISS-CPSC-only-Coding-Manual-Rev-1_0.pdf) or seen your data. Its code often runs but gives wrong numbers, e.g. counting rows instead of summing weights, or missing `Product_2` and `Product_3`. Check it.
 
 ### What to submit
 
-Post these on your GitHub page, and submit the link to Canvas:
+Post on your GitHub page and submit the link to Canvas:
 
 | Item | Format |
 |:--|:--|
-| Notebook with Parts 1 and 2, which runs from top to bottom | `.qmd` and `.html` |
+| Notebook (Parts 1 and 2), runs top to bottom | `.qmd` and `.html` |
 | Dashboard | `.qmd` and `.html` |
 | Slides | `.qmd` and `.html` |
 
@@ -557,7 +522,7 @@ Post these on your GitHub page, and submit the link to Canvas:
 | **Total** | **100** |
 | *2.6 Modeling (optional)* | *+5 extra credit* |
 
-**What earns full credit:**
+**Full credit:**
 
 - **Correctness:** right methods, weights used correctly
 - **Communication:** clear plots and text, numbers explained in plain words
