@@ -206,7 +206,15 @@ Build the data for **one topic**, then answer the same questions as everyone els
 
 ::: callout-note
 ## Example topic: ladders
-The code examples use **ladders**: stepladders (618), extension or straight ladders (4077) and other ladders (4078). Replace these codes with yours. Example [dashboard](final/ladder_example/ladder_dashboard.html), its [code](final/ladder_example/ladder_dashboard.qmd) and data ([`ladders.rds`](final/ladder_example/data/ladders.rds), [`products.csv`](final/ladder_example/data/products.csv)).
+The code examples use **ladders**: every NEISS ER visit from 2019 to 2025 where a ladder code appears in any of the three product columns. The codes are:
+
+| Code | Product |
+|:--|:--|
+| 618 | Stepladders (excluding step stools) |
+| 4077 | Extension or straight ladders |
+| 4078 | Ladders, other or not specified |
+
+Replace these codes with yours. Example [dashboard](final/ladder_example/ladder_dashboard.html), its [code](final/ladder_example/ladder_dashboard.qmd) and data ([`ladders.rds`](final/ladder_example/data/ladders.rds), [`products.csv`](final/ladder_example/data/products.csv)).
 
 Ladders cannot be chosen as a topic.
 :::
