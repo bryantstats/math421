@@ -21,7 +21,7 @@ Millions of Americans go to the ER each year with an injury involving an everyda
 | Part | Data | What you do |
 |:--|:--|:--|
 | **1. Understand the data** | 2025 file | Learn what a row, a weight and a product mean; clean the data |
-| **2. Your topic** | Your topic, 2019–2025 | Build the data, then wrangling, plots and a dashboard. Optional model for extra credit |
+| **2. Your topic** | Your topic, 2019–2025 | Build the data, then wrangling and plots. Optional dashboard and model for extra credit |
 
 In Part 2, **everyone answers the same questions**, each on their own topic.
 
@@ -405,7 +405,12 @@ After the filter, only 1807 (floors) is left. Add the names with `left_join(prod
 
 *Hint:* `topic_long %>% group_by(product) %>% summarise(estimate = sum(Weight)) %>% slice_max(estimate, n = 10)`; sort the bars with `reorder(product, estimate)`.
 
-### 2.5 Dashboard
+### 2.5 Dashboard (Optional, 10 Extra Credit Points)
+
+::: callout-note
+## Optional
+Up to **10 extra credit points** on top of the 100.
+:::
 
 #### Question 28
 
@@ -490,7 +495,7 @@ Do not expect high accuracy with a few hundred admitted cases. You are graded on
 1. **What is NEISS?** One slide, in your own words: what a row is and what a weight means.
 2. **Your topic**: why, and how you got its data.
 3. Your best findings from **2.3 and 2.4** (and 2.6 if done).
-4. **Your dashboard**, live.
+4. **Your dashboard**, live (if you made one).
 5. **One error or challenge**, and how you solved it.
 
 **Questions (about 3 minutes):** e.g. explain a block of your code, change an input and rerun, or explain a number.
@@ -513,21 +518,21 @@ Post on your GitHub page and submit the link to Canvas:
 | Item | Format |
 |:--|:--|
 | Notebook (Parts 1 and 2), runs top to bottom | `.qmd` and `.html` |
-| Dashboard | `.qmd` and `.html` |
+| Dashboard (optional) | `.qmd` and `.html` |
 | Slides | `.qmd` and `.html` |
 
 ### Grading
 
 | Component | Points |
 |:--|:--:|
-| **Part 1: Understand the data** | **20** |
-| **Part 2: Your topic** | **70** |
+| **Part 1: Understand the data** | **25** |
+| **Part 2: Your topic** | **65** |
 | 2.2 Get your topic's data | 5 |
-| 2.3 Data wrangling and calculation | 25 |
-| 2.4 Visualization | 20 |
-| 2.5 Dashboard | 20 |
+| 2.3 Data wrangling and calculation | 30 |
+| 2.4 Visualization | 30 |
 | **Presentation and questions** | **10** |
 | **Total** | **100** |
+| *2.5 Dashboard (optional)* | *+10 extra credit* |
 | *2.6 Modeling (optional)* | *+5 extra credit* |
 
 **Full credit:**
